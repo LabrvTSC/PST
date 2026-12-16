@@ -1,5 +1,14 @@
 # Cambios
 
+## 0.5.0 · 17 de diciembre
+
+Actos 2 a 4 más ricos, con decisiones que se arrastran.
+
+- Acto 2: cronograma con semanas reales (por qué el 14 de mayo obliga a recortar pruebas), Andrés en la Diputación (recuperar su confianza y tramitar el acceso de la grúa) y Bruno Ferrer en el bar (una invitación a cenar, la pista p10 y la deducción d6).
+- Acto 3: protocolo de pruebas de aceptación, plan de seguridad de la obra, la plaza de Valdehondo con la medición pública de exposición (Real Decreto 1066/2001) y consecuencias de no haber pedido el permiso de paso.
+- Acto 4: Rosario ofrece el generador municipal si cumpliste la promesa de medir; parte de situación para el centro de coordinación (veraz o "todo en verde"); un conector defectuoso resta 3 dB si se recortaron las pruebas sin protocolo.
+- Nueva prueba `pruebas/nuevos.py` para el contenido añadido.
+
 ## 0.4.0 · 16 de diciembre
 
 - Objetivos de disponibilidad más realistas: el pliego pide 99,99 % por vano y la oferta se hizo con 99,95 % (antes, 99,999 % frente a 99,99 %). Red recalculada para esas cifras.

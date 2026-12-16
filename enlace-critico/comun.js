@@ -27,7 +27,8 @@ const DATOS = {
     lluvia9999: 20.3, lluvia9995: 10.6        // atenuación por lluvia superada el 0,01 % y el 0,05 % del año, dB
   },
   fuego: { torre: 8, riesgo: 25 },            // pérdida extra en el vano 5 durante el incendio, dB (supuesto narrativo)
-  margenSeguro: 6                             // dB que pedimos por encima del umbral durante el incendio
+  margenSeguro: 6,                            // dB que pedimos por encima del umbral durante el incendio
+  conectorHumedo: 3                           // dB que pierde un conector con humedad no detectado (supuesto narrativo)
 };
 const fmt = (x, d = 1) => x.toFixed(d).replace(".", ",").replace("-", "−");
 // Nivel nominal del vano 5 según las decisiones tomadas

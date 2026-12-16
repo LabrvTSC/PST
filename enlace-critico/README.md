@@ -4,7 +4,7 @@ Aventura gráfica educativa sobre la ejecución de proyectos de telecomunicació
 
 Está pensado para la asignatura **Proyectos de Sistemas de Telecomunicación** (4.º curso del Grado en Ingeniería de Tecnologías de Telecomunicación, Universidad de Sevilla).
 
-**Versión:** 0.4.0 (prototipo jugable de los cuatro actos)
+**Versión:** 0.5.0 (prototipo jugable de los cuatro actos)
 
 ## Jugar
 

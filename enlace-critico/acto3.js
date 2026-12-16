@@ -5,6 +5,7 @@
 
 Object.assign(ARGUMENTOS, {
   registro:     { texto: "\"Todos los riesgos del vano 5 están en el registro de riesgos, con su respuesta y su responsable.\"", fuente: "{lucia}" },
+  pruebas:      { texto: "\"Cada vano se acepta con el nivel recibido a ±2 dB del calculado y 24 horas seguidas sin errores. Tenemos el protocolo firmado.\"", fuente: "{lucia}" },
   transparencia:{ texto: "\"Las irregularidades las detectamos y las comunicamos nosotros mismos a la Diputación hace semanas.\"", fuente: "Tu decisión del acto 3" }
 });
 
@@ -24,6 +25,7 @@ DEDUCCIONES.push(
 const A3_LUGARES = {
   obra:    { nombre: "Obra en Pico Rayo", escenario: "obra", franjas: [0, 1], personajes: ["paco", "lucia"], descripcion: "Torres, grúa y viento." },
   oficina: { nombre: "Oficina de Enlaza Telecom", escenario: "oficina", franjas: [0, 1], personajes: ["carmen", "javier"], descripcion: "Carmen, Javier y la contabilidad." },
+  valdehondo: { nombre: "Plaza de Valdehondo", escenario: "ayuntamiento", franjas: [0, 1], personajes: ["rosario", "vecina"], descripcion: "El pueblo, el colegio y la torre al fondo." },
   bar:     { nombre: "Bar El Repetidor", escenario: "bar", franjas: [2], personajes: ["paco", "tomas"], descripcion: "Alguien te espera al fondo de la barra.",
              presente: (p, a) => p !== "tomas" || a.tienePista("p6") }
 };
@@ -41,9 +43,15 @@ const A3_OBJETOS = [
       if (a.f("antenas") === "pequenas") l.push(["narrador", "R-11: antenas de 0,6 m en troncales, margen reducido. Respuesta: aceptar."]);
       if (a.f("plazo") === "adelantado") l.push(["narrador", "R-14: plazo adelantado por el cliente. Respuesta: ninguna registrada."]);
       if (a.f("subcontrata") === "barata") l.push(["narrador", "R-15: subcontrata sin plan de trabajos en altura acreditado. Respuesta: ninguna registrada."]);
+      if (a.f("retraso_grua")) l.push(["narrador", "R-17: retraso de la grúa por falta de autorización de paso. Respuesta: tramitación urgente."]);
+      if (a.f("pruebas_recortadas")) l.push(["narrador", "R-18: pruebas de aceptación recortadas de cuatro semanas a una. Respuesta: ninguna registrada."]);
       if (l.length === 1) l.push(["narrador", "Nada preocupante por ahora. El registro está al día."]);
       return l;
-    } }
+    } },
+  { id: "seguridad", etiqueta: "Plan de seguridad de la obra", icono: "🦺", x: 13, y: 43, lugar: "obra",
+    lineas: (a) => a.f("subcontrata") === "segura"
+      ? [["narrador", "El plan de Montajes Sierra: líneas de vida en cada torre, trabajo siempre en parejas, rescate en altura previsto y parada obligatoria con viento de más de 50 km/h."]]
+      : [["narrador", "El plan de Alturas Express ocupa media página. No dice nada del viento ni de cómo rescatar a alguien que se quede colgado."], ["yo", "Esto no es un plan. Es un trámite."]] }
 ];
 
 const A3_TEMAS = {
@@ -62,7 +70,15 @@ const A3_TEMAS = {
         { texto: "Aceptamos el riesgo y lo anotamos en el registro.",
           lineas: [["lucia", "Con buen tiempo funcionará. Lo anoto como riesgo aceptado. Que conste que no me gusta."]],
           efecto: (a) => { a.set("fresnel", "riesgo"); a.arg("registro"); } }
-      ] }
+      ] },
+    { id: "l3_pruebas", etiqueta: "Preparar el protocolo de pruebas de aceptación", cond: (a) => !a.tiene("pruebas"),
+      lineas: (a) => [
+        ["lucia", "Para aceptar cada vano propongo dos cosas medibles: nivel recibido a ±2 dB del calculado y 24 horas seguidas sin errores."],
+        ...(a.f("plazo") === "adelantado"
+          ? [["lucia", "Pero con la inauguración el 14 de mayo, las cuatro semanas de pruebas se quedan en una. Al menos empecemos por los troncales: si algo falla, que sea en un secundario."]]
+          : [["lucia", "Con el plazo que pactamos tenemos las cuatro semanas. Así da gusto."]])
+      ],
+      efecto: (a) => a.arg("pruebas") }
   ],
   paco: [
     { id: "p3_viento", etiqueta: "Planificar la alineación de las antenas", cond: (a) => !a.f("viento_decidido") && !a.f("incidente"),
@@ -94,7 +110,7 @@ const A3_TEMAS = {
   tomas: [
     { id: "t3_hablar", etiqueta: "Hablar con Tomás", cond: (a) => !a.f("tomas_hablo") && !a.f("tomas_cerrado"),
       lineas: (a) => {
-        const correctas = ["d1", "d2", "d3", "d4"].filter((d) => a.deduccionCorrecta(d)).length;
+        const correctas = ["d1", "d2", "d3", "d4", "d6"].filter((d) => a.deduccionCorrecta(d)).length;
         if (a.f("paco_avala") || correctas >= 2) return [
           ["tomas", a.f("paco_avala") ? "Paco dice que eres de fiar. Él no lo dice de cualquiera." : "Veo que has atado cabos. No eres como los demás."],
           ["tomas", "Vi que el 4.2 no cuadraba con la oferta. Javier ofertó corto a sabiendas. Y no solo eso: cobra de las subcontratas que coloca."],
@@ -105,7 +121,7 @@ const A3_TEMAS = {
         return [["tomas", "No sé qué quieres de mí. Ya no trabajo allí."], ["narrador", "Tomás paga su café y se va. Necesitas que alguien de confianza te avale, o llegar con más deducciones."]];
       },
       efecto: (a) => {
-        const correctas = ["d1", "d2", "d3", "d4"].filter((d) => a.deduccionCorrecta(d)).length;
+        const correctas = ["d1", "d2", "d3", "d4", "d6"].filter((d) => a.deduccionCorrecta(d)).length;
         if (a.f("paco_avala") || correctas >= 2) { a.set("tomas_hablo", true); a.pista("p8"); }
         else a.set("tomas_cerrado", true);
       } },
@@ -116,6 +132,32 @@ const A3_TEMAS = {
         ["tomas", "Aquí tienes la página que me arrancaron. Y revisa las facturas de Alturas Express."]
       ],
       efecto: (a) => { a.set("tomas_hablo", true); a.pista("p8"); } }
+  ],
+  rosario: [
+    { id: "r3_medir", etiqueta: "Cumplir lo de medir delante de los vecinos", cond: (a) => !a.f("medicion_publica") && !a.f("medicion_aplazada"),
+      lineas: (a) => [
+        ["rosario", a.tiene("cara") ? "En el bar prometiste volver a medir delante de todos cuando la antena estuviera puesta. Ya está puesta." : "Los vecinos siguen preguntando por la antena. Nadie les ha enseñado ningún dato."],
+        ["rosario", "Hoy salen los niños del colegio a la una. Si vas a medir, ese es el momento."]
+      ],
+      elecciones: [
+        { texto: "Medir ahora, en la puerta del colegio, con todo el que quiera mirar.",
+          lineas: [
+            ["narrador", "Con un medidor de campo de banda ancha medís en la puerta del colegio y en la plaza. La pantalla no pasa de 0,5 V/m."],
+            ["yo", "El nivel de referencia del Real Decreto 1066/2001 para estas frecuencias es de 61 V/m. Estamos más de cien veces por debajo."],
+            ["vecina", "Mira, eso sí. Que se vea el aparato y que lo explique alguien a la cara."]
+          ],
+          efecto: (a) => { a.set("medicion_publica", true); a.conf("rosario", +2); } },
+        { texto: "Hoy no puedo: la obra va con retraso. Otro día.",
+          lineas: [["rosario", "Otro día. Como Tomás."]],
+          efecto: (a) => { a.set("medicion_aplazada", true); a.conf("rosario", -1); } }
+      ] }
+  ],
+  vecina: [
+    { id: "v3_hola", etiqueta: "Saludar a Mari Carmen", cond: (a) => !a.f("v3_hola"),
+      lineas: (a) => a.f("promesa_wifi")
+        ? [["vecina", "¿Y el wifi gratis? Mi nieta ya se lo ha contado a toda la clase."], ["yo", "...Lo estamos estudiando."], ["vecina", "Ya."]]
+        : [["vecina", "Mi nieta dice que la torre parece un árbol de Navidad sin luces. Le gusta."]],
+      efecto: (a) => a.set("v3_hola", true) }
   ],
   carmen: [
     { id: "c3_hola", etiqueta: "Informar del avance de la obra", cond: (a) => !a.f("c3_hola"),
@@ -150,6 +192,9 @@ const A3_OBJETIVOS = [
       { texto: "Que nadie salga herido", hecho: (a) => !!a.f("viento_decidido") && !a.f("incidente"), fallo: (a) => a.f("incidente") },
       { texto: "Alinear bien las antenas", hecho: (a) => a.f("alineacion") === "buena", fallo: (a) => a.f("alineacion") === "regular" }
     ] },
+  { id: "pueblo", titulo: "Valdehondo", pasos: [
+      { texto: "Medir la exposición delante de los vecinos", hecho: (a) => a.f("medicion_publica"), fallo: (a) => a.f("medicion_aplazada") }
+    ] },
   { id: "tomas", titulo: "El misterio de Tomás", pasos: [
       { texto: "Ganarte la confianza de Tomás", hecho: (a) => a.f("tomas_hablo") },
       { texto: "Encontrar pruebas", hecho: (a) => a.tienePista("p8") && a.tienePista("p9") }
@@ -159,6 +204,7 @@ const A3_OBJETIVOS = [
 const A3_INTRO = (a) => [
   ["narrador", "Semana 10. Las grúas ya están en la sierra."],
   ["paco", "Por fin en la obra, {nombre}. Aquí arriba los planos se encuentran con el viento."],
+  ...(a.f("permiso_paso") ? [] : [["paco", "Por cierto: la grúa de Valdehondo se ha quedado una semana abajo. Nadie pidió la autorización de paso por la pista forestal. Andrés la ha sacado por urgencia, pero no le ha hecho gracia."]]),
   ...(a.f("subcontrata") === "barata" ? [["narrador", "Los operarios de Alturas Express fuman al pie de la torre. Dos no llevan casco."]] : [["narrador", "Los operarios de Montajes Sierra revisan los arneses antes de empezar."]]),
   ...(a.tienePista("p6") ? [["paco", "Por cierto: Tomás viene algunas noches al bar. Por si te interesa."]] : []),
   ["narrador", "Dos semanas. Seis huecos en la agenda. Al final, tendrás que decidir qué haces con lo que sepas."]
@@ -173,6 +219,9 @@ function A3_alAvanzar(a) {
 function A3_cierre(a) {
   const l = [];
   l.push(a.f("fresnel") === "torre" ? "Torre de Valdehondo elevada: el vano 5 tiene la zona de Fresnel despejada." : a.f("fresnel") === "riesgo" ? "Aceptaste el riesgo de la zona de Fresnel. Queda en el registro." : "No llegaste a resolver lo de la zona de Fresnel: sigue siendo un riesgo.");
+  if (a.f("medicion_publica")) l.push("Mediste la exposición delante del pueblo: menos de 0,5 V/m frente a los 61 V/m del nivel de referencia. Rosario no lo olvidará.");
+  else l.push("No volviste a Valdehondo a medir, como habías prometido.");
+  if (a.f("pruebas_recortadas")) l.push(a.tiene("pruebas") ? "Las pruebas de aceptación se quedan en una semana, pero con un protocolo que prioriza los troncales." : "Las pruebas de aceptación se quedan en una semana y sin protocolo escrito.");
   l.push(a.f("incidente") ? "Un operario herido por subir con viento. Inspección de Trabajo ha abierto expediente." : "Nadie ha salido herido en la obra.");
   l.push(a.f("alineacion") === "buena" ? `Antenas del vano 5 alineadas: ${fmt(nominalV5(a) - (a.f("perdida_apunt") || 0))} dBm, dentro de los ±2 dB del nominal.` : a.f("alineacion") === "regular" ? `Antenas del vano 5 alineadas a ${fmt(a.f("perdida_apunt") || 0)} dB del nominal: fuera del criterio de aceptación.` : "Las antenas del vano 5 se alinearon deprisa al final, sin medir bien.");
   const e = a.f("etica");
@@ -187,6 +236,7 @@ const A3_LECCIONES = [
   { area: "Riesgos: respuesta y seguimiento", texto: "Aceptar un riesgo es una decisión legítima, pero debe quedar registrada, con responsable y vigilancia." },
   { area: "Seguridad y salud", texto: "La presión del plazo nunca justifica saltarse la seguridad. Un buen subcontratista sabe decir que no." },
   { area: "Calidad técnica", texto: "La calidad se construye en cada paso: una alineación hecha con prisa se paga después en margen." },
+  { area: "Calidad: pruebas de aceptación", texto: "Unos criterios de aceptación medibles y escritos (nivel, tasa de errores, duración) evitan discusiones y descubren defectos antes de que lo haga una emergencia." },
   { area: "Ética profesional", texto: "Ocultar información al cliente o tolerar conflictos de interés tiene consecuencias. La transparencia también tiene coste, pero protege." }
 ];
 
@@ -195,6 +245,7 @@ ACTOS.push({
   resumen: "La obra en Pico Rayo: el vano 5, la alineación y la verdad sobre Tomás.",
   lugares: A3_LUGARES, objetos: A3_OBJETOS, temas: A3_TEMAS, duelos: {}, objetivos: A3_OBJETIVOS,
   intro: A3_INTRO, lecciones: A3_LECCIONES, cierre: A3_cierre, alAvanzar: A3_alAvanzar, lugarInicial: "obra",
+  alEmpezar: (a) => { if (!a.f("permiso_paso")) a.set("retraso_grua", true); if (a.f("plazo") === "adelantado") a.set("pruebas_recortadas", true); },
   alTerminar: (a) => { if (!a.f("fresnel")) a.set("fresnel", "riesgo"); if (!a.f("alineacion")) { a.set("alineacion", "regular"); a.set("perdida_apunt", 7); } },
   final: { titulo: "Viernes, semana 11 · La decisión", escenario: "oficina", lugar: "Oficina de Enlaza Telecom",
     lineas: (a) => (a.tienePista("p8") && a.tienePista("p9"))
@@ -220,8 +271,9 @@ ACTOS.push({
     ["Zona de Fresnel despejada", a.f("fresnel") === "torre"],
     ["Nadie herido en la obra", !a.f("incidente")],
     ["Buena alineación", a.f("alineacion") === "buena"],
+    ["Promesa cumplida en Valdehondo", !!a.f("medicion_publica")],
     ["La verdad sobre Tomás", a.tienePista("p8") && a.tienePista("p9")]
   ],
-  preset: (a) => { a.set("fresnel", "torre"); a.set("alineacion", "buena"); a.set("perdida_apunt", 0.4); a.set("viento_decidido", "esperar"); a.set("tomas_hablo", true);
+  preset: (a) => { a.set("fresnel", "torre"); a.set("alineacion", "buena"); a.set("perdida_apunt", 0.4); a.set("medicion_publica", true); a.arg("pruebas", true); a.set("viento_decidido", "esperar"); a.set("tomas_hablo", true);
     a.set("etica", "destapar"); ["registro", "transparencia"].forEach((x) => a.arg(x, true)); ["p8", "p9"].forEach((x) => a.pista(x, true)); }
 });

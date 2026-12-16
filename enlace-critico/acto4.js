@@ -14,15 +14,18 @@ Object.assign(ARGUMENTOS, {
 function margenFuego(a) {
   const rsl = nominalV5(a) - (a.f("perdida_apunt") || 0);
   const fuego = DATOS.fuego[a.f("fresnel") === "torre" ? "torre" : "riesgo"];
-  return Math.round((rsl - DATOS.umbral - fuego) * 10) / 10;
+  return Math.round((rsl - DATOS.umbral - fuego - defectoV5(a)) * 10) / 10;
 }
+// Con las pruebas recortadas y sin protocolo, nadie detectó un conector con
+// humedad en Valdehondo: pérdida extra (supuesto narrativo).
+function defectoV5(a) { return a.f("pruebas_recortadas") && !a.tiene("pruebas") ? DATOS.conectorHumedo : 0; }
 // Horas de batería que le quedan a Valdehondo según las franjas pasadas
 const A4_BATERIA = ["unas diez horas", "unas seis horas", "menos de una hora"];
 
 const A4_LUGARES = {
   control:    { nombre: "Centro de control de la red", escenario: "control", franjas: [0, 1, 2], personajes: ["lucia", "andres"], descripcion: "Pantallas, alarmas y café frío." },
   puesto:     { nombre: "Puesto de mando avanzado", escenario: "incendio", franjas: [0, 1, 2], personajes: ["elena", "paco"], descripcion: "A dos kilómetros del frente de llamas." },
-  diputacion: { nombre: "Gabinete de crisis", escenario: "reunion", franjas: [0, 1, 2], personajes: ["diputado", "carmen"], descripcion: "El diputado prepara su rueda de prensa." }
+  diputacion: { nombre: "Gabinete de crisis", escenario: "reunion", franjas: [0, 1, 2], personajes: ["diputado", "carmen", "rosario"], descripcion: "El diputado prepara su rueda de prensa." }
 };
 
 const A4_TEMAS = {
@@ -36,7 +39,8 @@ const A4_TEMAS = {
           const m = margenFuego(a), perdida = DATOS.fuego[a.f("fresnel") === "torre" ? "torre" : "riesgo"];
           const causa = a.f("fresnel") === "torre" ? "el humo caliente que cruza el trayecto" : "las llamas de la loma de los pinos, que llegan a la zona de Fresnel";
           const base = ["lucia", `El fuego va hacia la loma de los pinos. En el vano 5 ya perdemos unos ${perdida} dB por ${causa}. Nos quedan ${fmt(m)} dB sobre el umbral.`];
-          return [base, m >= DATOS.margenSeguro ? ["lucia", "Con ese margen aguantamos aunque las rachas muevan la torre."]
+          const defecto = defectoV5(a) ? [["lucia", `Y hay algo peor: un conector con humedad en Valdehondo nos come ${DATOS.conectorHumedo} dB. Con cuatro semanas de pruebas lo habríamos visto.`]] : [];
+          return [base, ...defecto, m >= DATOS.margenSeguro ? ["lucia", "Con ese margen aguantamos aunque las rachas muevan la torre."]
             : m >= 0 ? ["lucia", `Problema dos: vamos muy justos. Pedimos al menos ${DATOS.margenSeguro} dB: con las rachas perderemos la señal a ratos.`]
             : ["lucia", "Problema dos: estamos por debajo del umbral. El vano 5 se cae cada vez que el humo se espesa."]];
         })()
@@ -54,7 +58,17 @@ const A4_TEMAS = {
       lineas: (a) => a.f("etica") === "destapar"
         ? [["andres", "Gracias por lo de Javier. El diputado lo sabe, y le parece bien que lo contarais vosotros."], ["andres", "Ahora quiere salir en rueda de prensa. Prepárate."]]
         : [["andres", "Un periodista de la radio pregunta por comisiones en Enlaza Telecom. ¿Sabes algo de eso?"], ["yo", "..."], ["andres", "El diputado quiere salir en rueda de prensa. Ten cuidado con lo que digas."]],
-      efecto: (a) => { a.set("a4_hola", true); if (a.f("etica") !== "destapar") a.set("prensa_sabe", true); } }
+      efecto: (a) => { a.set("a4_hola", true); if (a.f("etica") !== "destapar") a.set("prensa_sabe", true); } },
+    { id: "a4_parte", etiqueta: "Enviar el parte de situación al centro de coordinación", cond: (a) => a.f("energia_aviso") && !a.f("parte"),
+      lineas: [["andres", "El centro de coordinación de emergencias pide un parte de la red cada seis horas. ¿Qué pongo del vano 5 y de Valdehondo?"]],
+      elecciones: (a) => [
+        { texto: `Los datos reales: margen del vano 5, ${fmt(margenFuego(a))} dB; Valdehondo, ${a.f("generador") ? "con generador" : "con baterías"}.`,
+          lineas: [["andres", "Así lo envío. Con números, el centro de coordinación puede planificar."]],
+          efecto: (a) => { a.set("parte", "veraz"); a.conf("andres", +1); } },
+        { texto: "Pon que todo está en verde. No queremos alarmar a nadie.",
+          lineas: [["andres", "...Lo pongo porque lo firmas tú. Espero que tengas razón."]],
+          efecto: (a) => { a.set("parte", "falso"); a.conf("andres", -2); } }
+      ] }
   ],
   elena: [
     { id: "e4_red", etiqueta: "Ofrecer la red a los bomberos", cond: (a) => !a.f("e4_red"),
@@ -96,6 +110,17 @@ const A4_TEMAS = {
         ["diputado", "Usted estará a mi lado y lo confirmará."]
       ],
       efecto: (a) => a.set("d4_hola", true) }
+  ],
+  rosario: [
+    { id: "r4_hola", etiqueta: "Hablar con Rosario, la alcaldesa", cond: (a) => !a.f("r4_hola"),
+      lineas: (a) => a.f("medicion_publica") && !a.f("generador")
+        ? [["rosario", "{nombre}, me han dicho que vuestra torre se queda sin luz. El ayuntamiento tiene un generador en el polideportivo, a trescientos metros."],
+           ["rosario", "Mi alguacil lo lleva por dentro del pueblo, sin tocar la pista forestal. Tú viniste a dar la cara cuando nadie lo hacía. Ahora me toca a mí."]]
+        : a.f("generador")
+          ? [["rosario", "Estamos evacuando la parte alta del pueblo. Me alegro de que vuestra torre aguante."]]
+          : [["rosario", "Estamos evacuando la parte alta del pueblo. Lo siento, {nombre}, pero vuestra antena no es mi prioridad."],
+             ["rosario", "Me prometisteis venir a medir y nadie vino. Bastante tengo hoy."]],
+      efecto: (a) => { a.set("r4_hola", true); if (a.f("medicion_publica") && !a.f("generador")) { a.set("generador", true); a.set("generador_municipal", true); a.conf("rosario", +1); } } }
   ],
   carmen: [
     { id: "c4_hola", etiqueta: "Hablar con Carmen", cond: (a) => !a.f("c4_hola"),
@@ -165,7 +190,7 @@ function A4_alAvanzar(a) {
 function A4_resultado(a) {
   const redOk = (a.f("margen") === "bueno" || a.f("ruta_alt")) && a.f("generador");
   const nadieHerido = !a.f("incidente") && !a.f("incidente4");
-  const honestidad = a.f("elena_verdad") && a.f("prensa") === "bien";
+  const honestidad = a.f("elena_verdad") && a.f("prensa") === "bien" && a.f("parte") !== "falso";
   return { redOk, nadieHerido, honestidad, total: [redOk, nadieHerido, honestidad].filter(Boolean).length };
 }
 
@@ -175,6 +200,8 @@ function A4_cierre(a) {
     : a.f("valdehondo_caido") ? "Valdehondo se quedó sin energía y su emplazamiento se apagó: los bomberos perdieron comunicación con dos brigadas durante horas."
     : "El vano 5 se cayó en plena extinción. Sin plan B, hubo minutos de silencio en las comunicaciones.");
   l.push(r.nadieHerido ? "En todo el proyecto, nadie de tu equipo ni de las subcontratas salió herido." : "Hubo personas en peligro por decisiones tomadas con prisa. Eso no lo borra ningún éxito.");
+  if (a.f("generador_municipal")) l.push("El generador del ayuntamiento llegó a la torre por dentro del pueblo, sin poner a nadie en la pista forestal. Lo que hiciste en Valdehondo tuvo premio.");
+  if (a.f("parte") === "falso") l.push("Firmaste un parte de situación \"todo en verde\" que no era verdad. El centro de coordinación lo descubrió.");
   if (a.f("elena_engano") && !r.redOk) l.push("Le dijiste a Elena que la red no fallaría. Falló. Los bomberos no lo olvidarán.");
   l.push(a.f("prensa") === "bien" ? "La rueda de prensa fue honesta: la red salió reforzada como servicio público." : "La rueda de prensa fue un desastre de credibilidad.");
   l.push("Seis meses después:");

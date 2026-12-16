@@ -15,7 +15,8 @@ Object.assign(ARGUMENTOS, {
 
 Object.assign(PISTAS, {
   p6: { titulo: "Firma en la oferta de Radiomontes", texto: "La oferta del proveedor alternativo, Radiomontes, la firma su nuevo director técnico: Tomás Lara." },
-  p7: { titulo: "Javier y Alturas Express", texto: "Javier insiste en contratar Alturas Express, de un amigo suyo, aunque no tenga plan de seguridad serio." }
+  p7: { titulo: "Javier y Alturas Express", texto: "Javier insiste en contratar Alturas Express, de un amigo suyo, aunque no tenga plan de seguridad serio." },
+  p10: { titulo: "Bruno sabe demasiado", texto: "Bruno Ferrer conoce al euro la oferta de Montajes Sierra: 52.000 €. Esa cifra solo estaba en la oficina." }
 });
 
 DEDUCCIONES.push(
@@ -23,6 +24,11 @@ DEDUCCIONES.push(
     opciones: [
       { texto: "Tomás conocía los tejemanejes comerciales de Javier y por eso estorbaba.", correcta: true },
       { texto: "Tomás se fue a la competencia por dinero y Javier le guarda rencor.", correcta: false }
+    ] },
+  { id: "d6", pistas: ["p7", "p10"], pregunta: "¿Cómo sabe Bruno lo que oferta su competencia?",
+    opciones: [
+      { texto: "Alguien de Enlaza le pasa información, y todo apunta a Javier.", correcta: true },
+      { texto: "Es casualidad: en el sector todo el mundo cobra parecido.", correcta: false }
     ] }
 );
 
@@ -30,7 +36,8 @@ const A2_LUGARES = {
   oficina: { nombre: "Oficina de Enlaza Telecom", escenario: "oficina", franjas: [0, 1], personajes: ["carmen", "javier"], descripcion: "Carmen, Javier y los papeles del proyecto." },
   sala:    { nombre: "Sala técnica", escenario: "sala", franjas: [0, 1], personajes: ["lucia"], descripcion: (a) => sinLucia(a) ? "Sergio, el ingeniero externo." : "Donde trabaja Lucía." },
   almacen: { nombre: "Almacén de Telemicro", escenario: "almacen", franjas: [0, 1], personajes: ["marta"], descripcion: "El proveedor de las antenas." },
-  bar:     { nombre: "Bar El Repetidor", escenario: "bar", franjas: [2], personajes: ["paco"], descripcion: "Paco, después de la obra." }
+  diputacion: { nombre: "Sede de la Diputación", escenario: "reunion", franjas: [0, 1], personajes: ["andres"], descripcion: "Andrés Molina, el cliente." },
+  bar:     { nombre: "Bar El Repetidor", escenario: "bar", franjas: [2], personajes: ["paco", "bruno"], descripcion: "Paco, después de la obra. Y alguien que pregunta por ti." }
 };
 
 const A2_OBJETOS = [
@@ -48,6 +55,14 @@ const A2_OBJETOS = [
       ["yo", "Tomás. Así que es ahí donde ha ido a parar."]
     ],
     efecto: (a) => { a.set("alternativa", true); a.pista("p6"); } },
+  { id: "cronograma", etiqueta: "Cronograma del proyecto", icono: "📊", x: 32, y: 43,
+    lineas: (a) => [
+      ["narrador", "El cronograma de Tomás, en semanas desde el arranque. Torres y soportes: semanas 6 a 9. Montar las antenas de un vano: una semana. Alinear: una semana. Pruebas de aceptación de la red: cuatro semanas."],
+      ["narrador", "Con las antenas de 1,2 m de Telemicro (pedido en la semana 5 y 10 semanas de plazo), el vano 5 no entra en pruebas hasta la semana 17 y no se acepta antes de la 21: finales de junio, después de la fecha del contrato."],
+      ["narrador", "Con Radiomontes (3 semanas), llegan en la semana 8, se montan en la 9, se alinean en la 10 o la 11 y las pruebas acaban en la semana 15."],
+      ["yo", "El 14 de mayo cae en la semana 15. Inaugurar ese día solo es posible recortando las pruebas."]
+    ],
+    efecto: (a) => a.set("cronograma_visto", true) },
   { id: "contrato", etiqueta: "Contrato con Telemicro", icono: "📄", x: 13, y: 43,
     lineas: [["narrador", "Cláusula 9: \"El proveedor abonará una penalización del 0,5 % del importe del pedido por cada semana de retraso en la entrega\"."]],
     efecto: (a) => a.arg("clausula") }
@@ -129,6 +144,40 @@ const A2_TEMAS = {
       lineas: [["marta", "Las de 1,2 m pasan de 4 a 10 semanas: el fabricante va retrasado. Las de 0,6 m te las mando mañana."], ["yo", "Marta, tenemos que hablar del pedido en serio."], ["marta", "Tú dirás."]],
       efecto: (a) => a.duelo("marta") }
   ],
+  andres: [
+    { id: "a2_hola", etiqueta: "Ponerle al día del proyecto", cond: (a) => !a.f("a2_hola"),
+      lineas: (a) => a.f("andres_desconfia")
+        ? [["andres", "{nombre}. En la reunión de arranque dudaste más de la cuenta. El diputado me pregunta si sois de fiar y no sé qué contestarle."],
+           ["yo", "Entonces no le contestes con opiniones: te mandaré cada semana avance, coste y riesgos. Si algo va mal, lo sabrás por mí antes que por nadie."],
+           ["andres", "...Vale. Eso es lo que necesitaba oír. Demuéstramelo."]]
+        : [["andres", "Bien por ahora. El diputado está nervioso, pero el acta nos protege a los dos."],
+           ["andres", "Un consejo: lo que tengas que decirle, dímelo antes a mí."]],
+      efecto: (a) => { a.set("a2_hola", true); if (a.f("andres_desconfia")) { a.set("andres_desconfia", false); a.arg("seguimiento"); } a.conf("andres", +1); } },
+    { id: "a2_paso", etiqueta: "Preguntar por el acceso a la obra de Valdehondo", cond: (a) => !a.f("permiso_paso"),
+      lineas: [
+        ["yo", "Para subir la grúa a Valdehondo hay que pasar por la pista forestal. ¿Hace falta algún permiso?"],
+        ["andres", "Claro: es monte público. Autorización de paso de vehículos pesados. Tarda dos o tres semanas."],
+        ["andres", "Si me lo pides hoy por escrito, lo tramito yo. Si se os olvida, la grúa se queda abajo."]
+      ],
+      efecto: (a) => { a.set("permiso_paso", true); } }
+  ],
+  bruno: [
+    { id: "b2_hola", etiqueta: "Hablar con el hombre que pregunta por ti", cond: (a) => !a.f("b2_hola"),
+      lineas: [
+        ["narrador", "Un hombre con chaqueta cara te hace sitio en la barra."],
+        ["bruno", "Bruno Ferrer, de Alturas Express. Javier me ha hablado muy bien de ti."],
+        ["bruno", "Mira, sé que Montajes Sierra os ha pedido 52.000 €. Nosotros lo hacemos por 38.000 y en una semana menos."],
+        ["bruno", "El viernes hay una cena en el Asador del Puerto, invito yo. Así nos conocemos sin prisas."]
+      ],
+      elecciones: [
+        { texto: "\"Gracias, pero no. Las ofertas se valoran en la oficina, por escrito.\"",
+          lineas: [["bruno", "Como quieras. Aquí todo el mundo cena con todo el mundo, ya lo aprenderás."], ["yo", "(pensando) ¿Cómo sabe la cifra exacta de Montajes Sierra?"]],
+          efecto: (a) => { a.set("b2_hola", true); a.pista("p10"); a.conf("paco", +1); } },
+        { texto: "\"Una cena no le hace daño a nadie. Allí estaré.\"",
+          lineas: [["narrador", "El viernes cenáis los tres: Bruno, Javier y tú. Bruno paga una cuenta de cuatrocientos euros."], ["paco", "(al día siguiente) Te vieron en el Asador con Bruno, {nombre}. En un pueblo todo se sabe."]],
+          efecto: (a) => { a.set("b2_hola", true); a.set("cena_bruno", true); a.pista("p10"); a.conf("paco", -1); } }
+      ] }
+  ],
   paco: [
     { id: "p2_sub", etiqueta: "Preguntarle por las subcontratas", cond: (a) => !a.tiene("prl"),
       lineas: [
@@ -197,7 +246,8 @@ const A2_OBJETIVOS = [
   { id: "subcontrata", titulo: "La subcontrata de montaje", pasos: [
       { texto: "Revisar las ofertas", hecho: (a) => a.f("ofertas") },
       { texto: "Informarte sobre su seguridad", hecho: (a) => a.tiene("prl") },
-      { texto: "Elegir subcontrata", hecho: (a) => !!a.f("subcontrata") }
+      { texto: "Elegir subcontrata", hecho: (a) => !!a.f("subcontrata") },
+      { texto: "Tramitar el acceso de la grúa a Valdehondo", hecho: (a) => a.f("permiso_paso") }
     ] },
   { id: "comite", titulo: "El comité con el diputado", pasos: [
       { texto: "Saber qué quiere el diputado", hecho: (a) => a.f("presion_diputado") },
@@ -211,7 +261,7 @@ const A2_INTRO = (a) => [
   ["carmen", a.f("acta") === "buena" ? "{nombre}, el acta está firmada y Andrés habla bien de ti. Ahora viene lo difícil." : "{nombre}, con el acta que nos impusieron vamos justos de dinero. Cada euro cuenta."],
   ...(sinLucia(a) ? [["carmen", "Como Lucía se fue, he contratado a Sergio, un ingeniero externo. Es bueno, pero cobra por horas."]] : []),
   ["carmen", "Y una mala noticia: Telemicro avisa de que las antenas de 1,2 m se retrasan seis semanas. Habla con Marta, la proveedora."],
-  ["carmen", "Esta semana y la que viene: cerrar las antenas, elegir subcontrata y preparar el comité de seguimiento con el diputado."],
+  ["carmen", "Esta semana y la que viene: cerrar las antenas, elegir subcontrata y preparar el comité de seguimiento con el diputado. Y no pierdas de vista a Andrés: es nuestro cliente."],
   ["narrador", "Dos semanas. Seis huecos en la agenda."]
 ];
 
@@ -222,6 +272,8 @@ function A2_cierre(a) {
   else if (a.f("subcontrata") === "barata") l.push("Alturas Express montará las torres. Ahorro de 14.000 €... y un plan de seguridad de media página.");
   else l.push("No llegaste a elegir subcontrata: Carmen eligió la más barata por ti.");
   l.push(a.f("plazo") === "realista" ? "Inauguración parcial en mayo y completa en junio, por control de cambios." : "El diputado impone el 14 de mayo. La obra tendrá que correr.");
+  l.push(a.f("permiso_paso") ? "Andrés tramita la autorización de paso por la pista forestal: la grúa podrá subir a Valdehondo." : "Nadie ha pedido la autorización de paso por la pista forestal de Valdehondo.");
+  if (a.f("cena_bruno")) l.push("Cenaste con Bruno Ferrer mientras decidías la subcontrata. En el pueblo ya se comenta.");
   if (a.f("wifi_reclamado")) l.push("El wifi gratis de Valdehondo sigue sin presupuesto. El pueblo empieza a impacientarse.");
   return l;
 }
@@ -230,6 +282,7 @@ const A2_LECCIONES = [
   { area: "Adquisiciones: contratos", texto: "Las cláusulas del contrato son tu mejor argumento ante un proveedor. Y comprar a varios proveedores reparte el riesgo." },
   { area: "Recursos: subcontratación", texto: "El precio no es el único criterio: la seguridad y la capacidad de un subcontratista también son requisitos." },
   { area: "Integración: control de cambios", texto: "Un cambio de plazo o de alcance se evalúa (coste, riesgo, seguridad) y se aprueba por escrito, también si lo pide alguien poderoso." },
+  { area: "Ética: conflictos de interés", texto: "Aceptar invitaciones de quien aspira a un contrato compromete tu independencia, aunque no cambie tu decisión. Las ofertas se valoran por escrito." },
   { area: "Interesados: comunicación", texto: "A un interesado con mucho poder se le gestiona con información periódica y alternativas, no con promesas." }
 ];
 
@@ -250,11 +303,12 @@ ACTOS.push({
   logros: (a) => [
     ["Antenas adecuadas en los troncales", a.f("antenas") === "mixto"],
     ["Subcontrata con plan de seguridad", a.f("subcontrata") === "segura"],
-    ["Plazo realista pactado", a.f("plazo") === "realista"]
+    ["Plazo realista pactado", a.f("plazo") === "realista"],
+    ["Acceso a la obra tramitado a tiempo", !!a.f("permiso_paso")]
   ],
   // Si el acto termina sin elegir subcontrata, se elige la barata.
   alTerminar: (a) => { if (!a.f("subcontrata")) a.set("subcontrata", "barata"); if (!a.f("antenas")) a.set("antenas", "pequenas"); },
-  preset: (a) => { a.set("antenas", "mixto"); a.set("subcontrata", "segura"); a.set("plazo", "realista");
+  preset: (a) => { a.set("antenas", "mixto"); a.set("subcontrata", "segura"); a.set("plazo", "realista"); a.set("permiso_paso", true);
     ["clausula", "margen12", "mixto", "prl", "camino", "cambios", "seguimiento"].forEach((x) => a.arg(x, true));
     ["p6", "p7"].forEach((x) => a.pista(x, true)); }
 });

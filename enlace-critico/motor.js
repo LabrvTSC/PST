@@ -341,7 +341,7 @@
         <div id="deduccion"></div>`;
     } else {
       const est = (v) => (v >= 2 ? "Confía en ti" : v >= 1 ? "Bien" : v <= -1 ? "Desconfía" : "Neutral");
-      const gente = ["carmen", "javier", "lucia", "paco", "andres", "rosario", "marta", "diputado"];
+      const gente = ["carmen", "javier", "lucia", "paco", "andres", "rosario", "marta", "diputado", "bruno", "elena"];
       cuerpo = `<ul class="personas">${gente.map((p) => `<li>${cara(p, "mini")}<b>${esc(txt(PERSONAJES[p].nombre))}</b><span>${esc(txt(PERSONAJES[p].rol))}</span><em>${est(G.conf[p] || 0)}</em></li>`).join("")}</ul>`;
     }
     c.innerHTML = `<div class="c-caja"><div class="c-cab"><h2>Cuaderno del proyecto</h2><button id="c-cerrar" class="btn-sec">Cerrar</button></div>

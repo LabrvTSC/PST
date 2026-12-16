@@ -18,6 +18,7 @@ El jugador entra el lunes en Enlaza Telecom y hereda el proyecto de Tomás Lara,
 | Marta Gil | Proveedora de antenas (Telemicro) |
 | Tomás Lara | Antecesor del jugador, ahora en Radiomontes |
 | Elena Ruiz | Jefa de extinción de incendios |
+| Bruno Ferrer | Gerente de Alturas Express, amigo de Javier |
 
 ## Cómo se encadenan las decisiones
 
@@ -28,11 +29,15 @@ El jugador entra el lunes en Enlaza Telecom y hereda el proyecto de Tomás Lara,
 | Prometer wifi gratis al pueblo | 1 | Se reclama en el acto 2 y aparece en el epílogo |
 | Compra mixta de antenas (1,2 m en troncales) | 2 | +12 dB de margen en el vano 5 |
 | Subcontrata barata sin plan de seguridad | 2 | Si además se sube con viento, hay un herido (acto 3) y riesgo en el acto 4 |
-| Plazo realista frente al adelantado | 2 | Presión del diputado en el acto 3 |
+| Plazo realista frente al adelantado | 2 | Presión del diputado en el acto 3; con el adelantado, las pruebas de aceptación se recortan a una semana |
+| Pedir a Andrés la autorización de paso | 2 | Sin ella, la grúa se queda una semana abajo en el acto 3 |
+| Rechazar la cena de Bruno | 2 | Pista sobre la filtración de ofertas (deducción d6); aceptarla daña la confianza de Paco |
+| Protocolo de pruebas de aceptación | 3 | Con plazo adelantado y sin protocolo, un conector defectuoso resta 3 dB en el incendio |
+| Volver a medir delante del pueblo | 3 | En el acto 4, Rosario lleva el generador municipal a la torre sin pasar por la pista |
 | Elevar la torre de Valdehondo | 3 | Fresnel despejado y 17 dB menos de pérdida durante el incendio |
 | Alineación dentro de ±2 dB | 3 | Margen en el acto 4 |
 | Destapar las comisiones | 3 | Argumento clave en la rueda de prensa |
-| Generador con escolta, verdad a los bomberos, plan B | 4 | Los tres criterios del final |
+| Generador (con escolta o del ayuntamiento), verdad a bomberos y centro de coordinación, plan B | 4 | Los tres criterios del final |
 
 ## Finales
 

@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "Si usas este juego, por favor cítalo así."
 title: "Enlace crítico: aventura gráfica para aprender a ejecutar proyectos de telecomunicación"
-version: 0.4.0
-date-released: 2026-12-16
+version: 0.5.0
+date-released: 2026-12-17
 type: software
 authors:
   - family-names: "Fondón García"

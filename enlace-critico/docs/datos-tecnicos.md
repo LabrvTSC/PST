@@ -107,6 +107,8 @@ Margen durante el incendio = nivel nominal − pérdida de apuntamiento − pér
 
 Son **supuestos narrativos**, coherentes en orden de magnitud con medidas de laboratorio que encuentran atenuaciones de 1,0 a 4,5 dB por metro de llama a frecuencias de microondas (Mphale, Luhanga y Heron, 2008) y de 1,6 a 5,8 dB en llama de pino entre 8 y 10,5 GHz (Mphale y Heron, 2007). El juego considera "bueno" un margen de al menos 6 dB (para absorber el movimiento de la torre por las rachas), "justo" entre 0 y 6 dB y "caído" por debajo de 0 dB.
 
+Si el plazo se adelantó y no hay protocolo de pruebas, un conector con humedad en Valdehondo queda sin detectar y resta 3 dB más (supuesto narrativo).
+
 Baterías de Valdehondo (supuesto narrativo): corte de red a las 14:30, autonomía de unas diez horas. Franjas del acto 4: martes tarde, martes noche y miércoles madrugada; si no llega el generador, el emplazamiento se apaga poco después de medianoche.
 
 ## 4. Calendario, plazos y costes
@@ -131,14 +133,22 @@ La semana 1 empieza el lunes 1 de febrero. El año no se nombra en el juego.
 | Penalización por retraso del proveedor | 0,5 % del pedido por semana |
 | Elevar 6 m la torre de Valdehondo | 9.000 € y dos semanas |
 | Límite de viento para trabajos en altura (plan de Montajes Sierra) | 50 km/h; el día del acto 3 hay rachas de 70 km/h |
+| Autorización de paso de vehículos pesados por la pista forestal | dos o tres semanas de trámite |
 
-## 5. Fuentes
+Cronograma del acto 2 (supuestos narrativos coherentes con el calendario): torres y soportes en las semanas 6 a 9; montar las antenas de un vano, una semana; alinear, una semana; pruebas de aceptación, cuatro semanas. Con las antenas de Radiomontes (pedido en la semana 5, tres semanas de plazo) las pruebas terminan en la semana 15, la del 14 de mayo; con las de Telemicro (diez semanas) el vano 5 no se acepta antes de la semana 21, a finales de junio.
+
+## 5. Exposición a campos electromagnéticos (acto 3)
+
+En la medición pública de Valdehondo el medidor marca menos de 0,5 V/m (valor narrativo, habitual en entornos rurales). El nivel de referencia para el público en general que fija el Real Decreto 1066/2001 entre 2 y 300 GHz es de 61 V/m (10 W/m²).
+
+## 6. Fuentes
 
 - UIT-R P.530-17: datos de propagación y métodos de predicción para sistemas terrenales con visibilidad directa. https://www.itu.int/rec/R-REC-P.530/es
 - UIT-R P.838-3: modelo de la atenuación específica debida a la lluvia. https://www.itu.int/rec/R-REC-P.838/es
 - UIT-R P.837: características de la precipitación para modelos de propagación. https://www.itu.int/rec/R-REC-P.837/es
 - UIT-R P.676: atenuación debida a los gases atmosféricos. https://www.itu.int/rec/R-REC-P.676/es
 - UIT-R P.526: propagación por difracción. https://www.itu.int/rec/R-REC-P.526/es
+- Real Decreto 1066/2001, de 28 de septiembre (BOE-A-2001-18256), anexo II. https://www.boe.es/eli/es/rd/2001/09/28/1066/con
 - Paquete `itur` (implementación en Python de las recomendaciones UIT-R de propagación). https://github.com/inigodelportillo/ITU-Rpy
 - Mphale, K. M., Luhanga, P. V. C. y Heron, M. L. (2008). Microwave attenuation in forest fuel flames. Combustion and Flame, 154(4), 728–739. https://researchonline.jcu.edu.au/6105/
 - Mphale, K. y Heron, M. (2007). Microwave measurement of electron density and collision frequency of a pine fire. Journal of Physics D: Applied Physics, 40, 2818–2825. https://researchonline.jcu.edu.au/2587/
