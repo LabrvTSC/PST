@@ -191,6 +191,17 @@ function retrato(idPersonaje) {
 }
 
 // =====================================================================
+// ARTE 3D (renders). Lista aquí lo que ya exista en la carpeta arte/;
+// lo que no esté listado se dibuja con el SVG provisional.
+//   personajes: { lucia: ["neutral", "neutral_habla", "enfado"] }
+//     -> arte/personajes/lucia/neutral.webp, etc.
+//   escenarios: ["oficina", "bar"] -> arte/escenarios/oficina.webp
+// Guía completa en docs/arte-3d.md.
+// =====================================================================
+const ARTE = { personajes: {}, escenarios: [] };
+(ARTE.escenarios || []).forEach((id) => { ESCENARIOS[id] = `<img class="fondo" src="arte/escenarios/${id}.webp" alt="">`; });
+
+// =====================================================================
 // PERSONAJES ILUSTRADOS (SVG original, provisional hasta tener renders)
 // Cada personaje se define por su aspecto; dibujarPersonaje() lo pinta.
 // Las clases "ojos" y "boca" se animan desde estilos.css.

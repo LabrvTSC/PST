@@ -4,6 +4,8 @@
 
 Animación y aspecto visual.
 
+- Preparado para renders 3D: el motor usa imágenes de `arte/` cuando existen (con expresiones y fotograma de boca abierta mientras el personaje habla) y el SVG provisional si no. Guía y lista de planos en `docs/arte-3d.md`.
+
 - Personajes ilustrados (originales, en SVG) en lugar de círculos con iniciales: cada uno con su pelo, ropa y complementos. Parpadean, respiran y mueven la boca mientras hablan.
 - Texto de los diálogos letra a letra; un clic lo completa.
 - Escenarios con vida: nubes, pinos que se mecen, pantallas y alarmas que parpadean, enlaces de radio animados, llamas, humo y brasas en el incendio.

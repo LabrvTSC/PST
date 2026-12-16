@@ -58,9 +58,17 @@
   }
 
   // ------------------------------------------------------------ retratos
-  function cara(id, clase) {
+  // Si hay render 3D del personaje (ARTE en escenarios.js) se usa la imagen de la
+  // expresión pedida (o la neutral); si no, el dibujo SVG provisional.
+  function cara(id, clase, expr) {
     const p = PERSONAJES[id]; if (!p || id === "narrador") return "";
     const clave = id === "lucia" && sinLucia(A) ? "sergio" : id;
+    const hay = (ARTE.personajes || {})[clave] || [];
+    const e = hay.includes(expr) ? expr : hay.includes("neutral") ? "neutral" : null;
+    if (e) {
+      const habla = hay.includes(e + "_habla") ? `<img class="r-habla" src="arte/personajes/${clave}/${e}_habla.webp" alt="">` : "";
+      return `<div class="cara render ${clase || ""}" title="${esc(txt(p.nombre))}"><img class="r-base" src="arte/personajes/${clave}/${e}.webp" alt="${esc(txt(p.nombre))}">${habla}</div>`;
+    }
     return `<div class="cara ${clase || ""}" title="${esc(txt(p.nombre))}">${dibujarPersonaje(clave, p.color)}</div>`;
   }
 
@@ -85,11 +93,11 @@
   function siguiente() {
     if (terminarEscritura()) return;
     if (!cola.length) { $("#dialogo").classList.add("oculto"); const f = alFin; alFin = null; f && f(); return; }
-    const [quien, t] = cola.shift();
+    const [quien, t, expr] = cola.shift(); // expr opcional: "enfado", "contento"...
     const p = PERSONAJES[quien] || PERSONAJES.narrador;
     const d = $("#dialogo");
     d.classList.remove("oculto"); d.classList.toggle("narrador", quien === "narrador"); d.classList.toggle("propio", quien === "yo");
-    $("#retrato").innerHTML = cara(quien);
+    $("#retrato").innerHTML = cara(quien, "", expr);
     $("#nombre").textContent = txt(p.nombre);
     $("#rol").textContent = txt(p.rol);
     escribir(txt(t));
