@@ -1,0 +1,29 @@
+# Cambios
+
+## 0.4.0 · 16 de diciembre
+
+- Objetivos de disponibilidad más realistas: el pliego pide 99,99 % por vano y la oferta se hizo con 99,95 % (antes, 99,999 % frente a 99,99 %). Red recalculada para esas cifras.
+
+Revisión completa de los números para que todo sea coherente entre sí y con la física.
+
+- Diseño de red completo y calculado (`herramientas/calculos.py`): nueve emplazamientos, ocho vanos en árbol, troncales a 15 GHz con antenas de 1,2 m y secundarios a 23 GHz con antenas de 0,6 m. Lluvia según UIT-R P.837, P.838-3 y P.530-17.
+- Acto 2: Lucía explica el impacto de las antenas de 0,6 m con el balance real del vano 5 (de 29,3 a 17,2 dB de margen frente a 20,3 dB de lluvia para el 99,99 %).
+- Acto 3: zona de Fresnel calculada (r1 = 6,0 m; 45 % libre con k = 4/3, 10 % con k = 2/3; elevar 6 m la torre deja el 68 % aun con los pinos crecidos). Nuevo dibujo del perfil del vano 5.
+- Minijuego: diagrama de radiación real de la antena (haz de 1,17° con 1,2 m y 2,33° con 0,6 m, lóbulos laterales a −24,6 dB), nivel nominal según las decisiones y criterio de aceptación de ±2 dB.
+- Acto 4: el margen del vano 5 durante el incendio se calcula en dB a partir de las antenas, la torre y la alineación. El plan B pasa a ser el enlace satélite de respaldo (en una red en árbol no hay ruta alternativa por radio).
+- Calendario coherente: la semana 1 empieza el 1 de febrero, el diputado quiere inaugurar el 14 de mayo, antes de las elecciones municipales de finales de mayo, y el contrato prevé mediados de junio. La cabecera muestra el mes.
+- Acto 4 con sus propias franjas (martes tarde, martes noche, miércoles madrugada), baterías de Valdehondo con autonomía coherente y rueda de prensa el miércoles a las 9:00.
+- Nueva prueba `pruebas/coherencia.py`: comprueba que los números del juego coinciden con los calculados.
+- Preparado para GitHub: README, CITATION.cff, documentación y pruebas portables.
+
+## 0.3.0 · 15 de diciembre
+
+Primer prototipo con los cuatro actos y el epílogo.
+
+## 0.2.0
+
+Acto 1 como aventura narrativa: agenda, duelos de argumentos y tablero de deducciones.
+
+## 0.1.0
+
+Primer prototipo de decisiones encadenadas (descartado).

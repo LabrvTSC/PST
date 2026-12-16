@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enlace crítico</title>
+<meta name="claude:search" content="Aventura narrativa educativa sobre dirección de proyectos de telecomunicación. El jugador hereda un proyecto de radioenlaces, organiza su agenda semanal, conversa con personajes, reúne argumentos y pistas en un cuaderno, gana duelos de negociación y deduce qué le pasó a su antecesor. Novela visual con escenarios sencillos, retratos y diálogos, al estilo de las aventuras gráficas clásicas.">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div id="marco">
+  <section id="portada">
+    <div class="portada-caja">
+      <div class="portada-sup">Proyectos de Sistemas de Telecomunicación</div>
+      <h1>Enlace crítico</h1>
+      <div class="portada-acto">Una aventura de gestión de proyectos en cuatro actos</div>
+      <p class="portada-sub">Llegas a Enlaza Telecom para sustituir a Tomás, el jefe de proyecto que se fue sin despedirse. Heredas su mesa, su cuaderno y una red de radioenlaces para emergencias. Lo que decidas tendrá consecuencias hasta el final.</p>
+      <label class="portada-nombre">¿Cómo te llamas?
+        <input id="in-nombre" maxlength="20" placeholder="Álex" autocomplete="off"></label>
+      <div id="lista-actos" class="lista-actos"></div>
+      <div class="portada-pie">Prototipo · Arte provisional · Versión 0.4 · No guarda ni envía ningún dato</div>
+    </div>
+  </section>
+
+  <section id="juego" class="oculto">
+    <header id="cabecera">
+      <div class="cab-izq"><span id="lugar-titulo"></span><span id="cab-tiempo"></span></div>
+      <div id="agenda" title="Tu agenda: tres franjas por semana"></div>
+      <div id="cab-objetivos" title="Progreso de las tres pruebas"></div>
+      <button id="btn-cuaderno" class="btn-cuaderno">📓 Cuaderno</button>
+    </header>
+    <div id="escenario">
+      <div id="escena"></div>
+      <div id="capa"></div>
+      <div id="opciones" class="oculto"></div>
+      <div id="duelo" class="oculto"></div>
+      <div id="minijuego" class="oculto"></div>
+      <div id="dialogo" class="oculto">
+        <div id="retrato"></div>
+        <div class="dlg-cuerpo">
+          <div class="dlg-cab"><span id="nombre"></span><span id="rol"></span></div>
+          <div id="texto"></div>
+          <div class="dlg-pista">Clic o espacio para continuar ▸</div>
+        </div>
+      </div>
+      <div id="titular" class="oculto"></div>
+      <div id="cuaderno" class="oculto"></div>
+      <div id="avisos"></div>
+    </div>
+  </section>
+
+  <section id="final" class="oculto"></section>
+</div>
+<script src="comun.js"></script>
+<script src="acto1.js"></script>
+<script src="acto2.js"></script>
+<script src="acto3.js"></script>
+<script src="acto4.js"></script>
+<script src="escenarios.js"></script>
+<script src="motor.js"></script>
+</body>
+</html>

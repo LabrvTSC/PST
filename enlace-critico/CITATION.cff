@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Si usas este juego, por favor cítalo así."
+title: "Enlace crítico: aventura gráfica para aprender a ejecutar proyectos de telecomunicación"
+version: 0.4.0
+date-released: 2026-12-16
+type: software
+authors:
+  - family-names: "Fondón García"
+    given-names: "Irene"
+    affiliation: "Departamento de Teoría de la Señal y Comunicaciones, Escuela Técnica Superior de Ingeniería, Universidad de Sevilla"
+keywords:
+  - serious game
+  - project management
+  - telecommunication engineering
+  - microwave links
+  - engineering education
