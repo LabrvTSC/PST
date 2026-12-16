@@ -202,3 +202,55 @@ h1 { font-size: 4.2em; margin: .1em 0 0; letter-spacing: -.02em; }
 .m-cuerpo input[type=range] { width: 100%; accent-color: #e0673f; height: 2em; }
 .m-pie { display: flex; justify-content: space-between; align-items: center; gap: 1em; }
 .m-consejo { font-style: italic; opacity: .8; }
+
+/* ---------------------------------------------------------------- animación (0.6) */
+.cara { transition: transform .2s ease; }
+.cara svg { overflow: visible; }
+.cara .ojos { transform-box: fill-box; transform-origin: center; animation: parpadeo 5s infinite; }
+.cara .respira { transform-box: view-box; transform-origin: 50px 100px; animation: respira 4.5s ease-in-out infinite; }
+.cara.mini .respira, .personas .cara .respira { animation: none; }
+#retrato.habla .boca { transform-box: fill-box; transform-origin: center; animation: hablar .16s ease-in-out infinite alternate; }
+#retrato .cara { animation: entrar-retrato .3s ease both; }
+@keyframes parpadeo { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes respira { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.018) translateY(-.4px); } }
+@keyframes hablar { from { transform: scaleY(.6) scaleX(.9); } to { transform: scaleY(2.6) scaleX(1); } }
+@keyframes entrar-retrato { from { opacity: 0; transform: translateY(.4em) scale(.95); } to { opacity: 1; transform: none; } }
+
+.persona { animation: entrar-persona .5s cubic-bezier(.2,.8,.3,1.2) both; }
+.persona:nth-of-type(2) { animation-delay: .08s; } .persona:nth-of-type(3) { animation-delay: .16s; }
+@keyframes entrar-persona { from { opacity: 0; transform: translate(-50%, 1.5em); } to { opacity: 1; transform: translate(-50%, 0); } }
+.objeto { animation: aparece .5s ease both; }
+.lugar { animation: entrar-tarjeta .4s ease both; }
+.lugar:nth-child(2) { animation-delay: .06s; } .lugar:nth-child(3) { animation-delay: .12s; } .lugar:nth-child(4) { animation-delay: .18s; }
+@keyframes entrar-tarjeta { from { opacity: 0; transform: translateY(1em); } to { opacity: 1; transform: none; } }
+
+#escena svg { animation: escena-entra .7s ease both; }
+@keyframes escena-entra { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
+#titular { animation: aparece .25s ease; }
+
+/* elementos vivos de los escenarios */
+#escena .nubes { animation: nubes 70s linear infinite; }
+#escena .nubes.lentas { animation-duration: 110s; }
+@keyframes nubes { from { transform: translateX(-400px); } to { transform: translateX(1700px); } }
+#escena .pino { transform-box: fill-box; transform-origin: 50% 100%; animation: mecer 3.2s ease-in-out infinite alternate; }
+#escena .pino:nth-child(2n) { animation-duration: 2.7s; animation-delay: -.8s; }
+#escena .pino:nth-child(3n) { animation-duration: 3.8s; animation-delay: -1.6s; }
+@keyframes mecer { from { transform: rotate(-1.6deg); } to { transform: rotate(1.8deg); } }
+#escena .llama { transform-box: fill-box; transform-origin: 50% 100%; animation: llama .35s ease-in-out infinite alternate; }
+#escena .llama:nth-child(2n) { animation-duration: .27s; animation-delay: -.1s; }
+@keyframes llama { from { transform: scaleY(.82) skewX(-3deg); opacity: .85; } to { transform: scaleY(1.12) skewX(3deg); opacity: 1; } }
+#escena .humo { transform-box: fill-box; transform-origin: center; animation: humo 9s ease-in infinite; }
+#escena .humo:nth-child(2) { animation-delay: -3s; } #escena .humo:nth-child(3) { animation-delay: -6s; }
+@keyframes humo { 0% { transform: translate(0, 40px) scale(.7); opacity: 0; } 20% { opacity: .6; } 100% { transform: translate(-90px, -160px) scale(1.5); opacity: 0; } }
+#escena .brasa { animation: brasa 3s linear infinite; }
+#escena .brasa:nth-child(2n) { animation-delay: -1s; } #escena .brasa:nth-child(3n) { animation-delay: -2s; }
+@keyframes brasa { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(-60px, -220px); opacity: 0; } }
+#escena .parpadea { animation: parpadea 1.6s steps(2) infinite; }
+#escena .parpadea.lento { animation-duration: 3.4s; }
+@keyframes parpadea { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+#escena .traza { stroke-dasharray: 8 6; animation: traza 2s linear infinite; }
+@keyframes traza { to { stroke-dashoffset: -28; } }
+#escena .brillo { animation: brillo 4s ease-in-out infinite; }
+@keyframes brillo { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+#escena .haz { animation: haz 2.4s ease-in-out infinite; }
+@keyframes haz { 0%, 100% { opacity: .06; } 50% { opacity: .22; } }

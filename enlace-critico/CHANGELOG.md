@@ -1,5 +1,15 @@
 # Cambios
 
+## 0.6.0 · 17 de diciembre
+
+Animación y aspecto visual.
+
+- Personajes ilustrados (originales, en SVG) en lugar de círculos con iniciales: cada uno con su pelo, ropa y complementos. Parpadean, respiran y mueven la boca mientras hablan.
+- Texto de los diálogos letra a letra; un clic lo completa.
+- Escenarios con vida: nubes, pinos que se mecen, pantallas y alarmas que parpadean, enlaces de radio animados, llamas, humo y brasas en el incendio.
+- Transiciones suaves entre escenas y entrada animada de personajes, objetos y tarjetas del mapa.
+- Respeta la opción del sistema "reducir movimiento".
+
 ## 0.5.0 · 17 de diciembre
 
 Actos 2 a 4 más ricos, con decisiones que se arrastran.

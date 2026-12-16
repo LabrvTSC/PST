@@ -4,7 +4,7 @@ Aventura gráfica educativa sobre la ejecución de proyectos de telecomunicació
 
 Está pensado para la asignatura **Proyectos de Sistemas de Telecomunicación** (4.º curso del Grado en Ingeniería de Tecnologías de Telecomunicación, Universidad de Sevilla).
 
-**Versión:** 0.5.0 (prototipo jugable de los cuatro actos)
+**Versión:** 0.6.0 (prototipo jugable de los cuatro actos)
 
 ## Jugar
 
@@ -80,7 +80,7 @@ Más detalles en [`pruebas/README.md`](pruebas/README.md).
 
 ## Estado y limitaciones
 
-- Prototipo: los escenarios son ilustraciones provisionales en SVG y los personajes, iniciales en círculos.
+- Prototipo: escenarios y personajes son ilustraciones provisionales en SVG, pendientes de sustituir por renders 3D.
 - Los actos 2 a 4 son más cortos que el 1.
 - La red, los lugares, las personas y las empresas son ficticios. Los costes y plazos son supuestos narrativos verosímiles.
 

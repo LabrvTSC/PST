@@ -8,7 +8,7 @@ Los juegos sirven para practicar en clase cómo se ejecuta un proyecto real: req
 
 | Juego | Descripción | Estado | Jugar |
 |---|---|---|---|
-| [Enlace crítico](enlace-critico/) | Aventura gráfica en cuatro actos: heredas el proyecto de una red de radioenlaces para emergencias y tienes que llevarlo hasta el final, incendio forestal incluido. | Prototipo 0.5 | [Abrir el juego](https://labrvtsc.github.io/PST/enlace-critico/) |
+| [Enlace crítico](enlace-critico/) | Aventura gráfica en cuatro actos: heredas el proyecto de una red de radioenlaces para emergencias y tienes que llevarlo hasta el final, incendio forestal incluido. | Prototipo 0.6 | [Abrir el juego](https://labrvtsc.github.io/PST/enlace-critico/) |
 
 Cada juego tiene su propia carpeta con su README, su documentación y sus pruebas.
 

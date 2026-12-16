@@ -60,15 +60,30 @@
   // ------------------------------------------------------------ retratos
   function cara(id, clase) {
     const p = PERSONAJES[id]; if (!p || id === "narrador") return "";
-    const nombre = txt(p.nombre);
-    const ini = nombre.split(" ").map((s) => s[0]).join("").slice(0, 2).toUpperCase();
-    return `<div class="cara ${clase || ""}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="${p.color}"/><circle cx="50" cy="40" r="18" fill="#f3e3d3"/><path d="M18 92 Q50 52 82 92Z" fill="#f3e3d3" opacity=".92"/></svg><span>${esc(ini)}</span></div>`;
+    const clave = id === "lucia" && sinLucia(A) ? "sergio" : id;
+    return `<div class="cara ${clase || ""}" title="${esc(txt(p.nombre))}">${dibujarPersonaje(clave, p.color)}</div>`;
   }
 
   // ------------------------------------------------------------ diálogo
-  let cola = [], alFin = null;
-  function decir(lineas, fin) { cola = (val(lineas, A) || []).slice(); alFin = fin; siguiente(); }
+  let cola = [], alFin = null, escribiendo = null;
+  function decir(lineas, fin) { if (escribiendo) { clearInterval(escribiendo.t); escribiendo = null; } cola = (val(lineas, A) || []).slice(); alFin = fin; siguiente(); }
+  // Texto letra a letra; un clic durante la escritura lo completa.
+  function terminarEscritura() {
+    if (!escribiendo) return false;
+    clearInterval(escribiendo.t); $("#texto").textContent = escribiendo.texto; $("#retrato").classList.remove("habla");
+    escribiendo = null; return true;
+  }
+  function escribir(texto) {
+    const el = $("#texto"); el.textContent = "";
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = texto; return; }
+    let i = 0; $("#retrato").classList.add("habla");
+    escribiendo = { texto, t: setInterval(() => {
+      i += 2; el.textContent = texto.slice(0, i);
+      if (i >= texto.length) terminarEscritura();
+    }, 22) };
+  }
   function siguiente() {
+    if (terminarEscritura()) return;
     if (!cola.length) { $("#dialogo").classList.add("oculto"); const f = alFin; alFin = null; f && f(); return; }
     const [quien, t] = cola.shift();
     const p = PERSONAJES[quien] || PERSONAJES.narrador;
@@ -77,7 +92,7 @@
     $("#retrato").innerHTML = cara(quien);
     $("#nombre").textContent = txt(p.nombre);
     $("#rol").textContent = txt(p.rol);
-    $("#texto").textContent = txt(t);
+    escribir(txt(t));
   }
 
   // ------------------------------------------------------------ cabecera
@@ -131,7 +146,7 @@
     const n = visibles.length;
     const pers = visibles.map((p, i) => {
       const disp = temasDisponibles(p).length;
-      const x = n === 1 ? 66 : 60 + i * (34 / Math.max(1, n - 1));
+      const x = n === 1 ? 66 : 54 + i * (32 / Math.max(1, n - 1));
       return `<button class="persona ${disp ? "" : "sin-temas"}" data-p="${p}" style="left:${x}%">${cara(p, "grande")}
         <span class="p-nombre">${esc(txt(PERSONAJES[p].nombre))}</span>${disp ? `<span class="p-temas">${disp} tema${disp > 1 ? "s" : ""}</span>` : ""}</button>`;
     }).join("");
