@@ -480,9 +480,11 @@
       const zona = $("#deduccion"); zona.innerHTML = "";
       if (sel.length < 2) return;
       const d = DEDUCCIONES.find((d) => d.pistas.every((p) => sel.includes(p)));
-      if (!d) { zona.innerHTML = `<p class="nada">No ves relación entre estas dos pistas.</p>`; return; }
-      if (G.deducciones[d.id] !== undefined) { zona.innerHTML = `<p class="nada">Ya sacaste una conclusión con estas pistas.</p>`; return; }
+      const avisa = (t) => { zona.innerHTML = `<p class="nada">${t}</p>`; zona.scrollIntoView({ behavior: "smooth", block: "nearest" }); };
+      if (!d) return avisa("No ves relación entre estas dos pistas.");
+      if (G.deducciones[d.id] !== undefined) return avisa("Ya sacaste una conclusión con estas pistas.");
       zona.innerHTML = `<div class="ded"><b>${esc(d.pregunta)}</b>${d.opciones.map((o, k) => `<button class="opcion" data-k="${k}">${esc(o.texto)}</button>`).join("")}</div>`;
+      zona.scrollIntoView({ behavior: "smooth", block: "nearest" });
       zona.querySelectorAll(".opcion").forEach((b2) => (b2.onclick = () => {
         G.deducciones[d.id] = +b2.dataset.k; anotar("deduccion", d.id + ":" + (d.opciones[+b2.dataset.k].correcta ? "correcta" : "incorrecta"));
         aviso("Deducción anotada", "pista"); abrirCuaderno("pistas");

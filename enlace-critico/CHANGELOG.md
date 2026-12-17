@@ -3,6 +3,15 @@
 
 
 
+
+## 0.7.5 · Cuaderno visible entero en móvil
+
+- Corregido: en pantallas bajas la caja del cuaderno crecía más que la pantalla y lo de abajo (argumentos, pistas, personas, deducciones) quedaba fuera sin poder verse. Ahora la caja cabe siempre y su contenido se desplaza con el dedo.
+- Cabecera y pestañas del cuaderno más compactas en móvil para dejar más sitio al contenido.
+- Al elegir dos pistas, la pregunta de la deducción se desplaza a la vista.
+- El mismo arreglo de altura en el resumen de final de acto, la ventana de ayuda y el minijuego de alineación.
+- Probada una partida completa en 667×310.
+
 ## 0.7.4 · Orientación del jugador
 
 - Guía inicial: la primera vez que llegas a un lugar, siete avisos cortos señalan los documentos, las personas, la agenda, los objetivos, el botón de ayuda, el cuaderno y el mapa. Se puede saltar.

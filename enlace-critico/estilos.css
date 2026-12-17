@@ -336,3 +336,26 @@ h1 { font-size: 4.2em; margin: .1em 0 0; letter-spacing: -.02em; }
   #cab-objetivos { gap: .6em; font-size: .85em; }
 }
 .cab-izq > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------------------------------------------------------------- cuaderno sin desbordes (0.7.5) */
+/* La caja tenía altura en % dentro de una rejilla de altura automática: crecía con el contenido
+   y lo de abajo quedaba fuera de la pantalla. Ahora la caja nunca supera la pantalla y el cuerpo se desplaza. */
+#cuaderno { display: flex; align-items: center; justify-content: center; overflow: hidden; }
+#cuaderno.oculto { display: none; }
+.c-caja { max-height: 94%; min-height: 0; overflow: hidden; }
+.c-cuerpo { min-height: 0; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+@media (max-height: 520px), (max-width: 760px) {
+  .c-caja { width: 97%; height: 96%; max-height: 96%; padding: .5em .8em; }
+  .c-cab h2 { font-size: 1.15em; }
+  .c-cab .btn-sec { padding: .35em .8em; }
+  .c-tabs { margin: .35em 0; gap: .3em; }
+  .c-tab { padding: .35em .7em; }
+  .ayuda-c { margin: .2em 0 .5em; }
+  .pista { padding: .5em; }
+  .personas li { padding: .4em .6em; }
+}
+/* mismo arreglo para las demás ventanas superpuestas */
+#final:not(.oculto), #ayuda-completa:not(.oculto), #minijuego:not(.oculto) { display: flex; align-items: center; justify-content: center; }
+.final-caja, #ayuda-completa .ayuda-caja { min-height: 0; overscroll-behavior: contain; }
+#minijuego > * { max-height: 96%; overflow: auto; }
+#portada { overflow: auto; }
