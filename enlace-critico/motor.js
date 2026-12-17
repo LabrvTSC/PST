@@ -132,7 +132,7 @@
     $("#agenda").innerHTML = huecos.join("");
     $("#cab-objetivos").innerHTML = ac.objetivos.map((o, i) => {
       const h = o.pasos.filter((p) => p.hecho(A)).length;
-      return `<span title="${esc(o.titulo)}">${i + 1}. ${h}/${o.pasos.length}</span>`;
+      return `<span class="obj-c ${h === o.pasos.length ? "hecho" : ""}" title="${esc(o.titulo)}">${esc((typeof OBJ_CORTOS !== "undefined" && OBJ_CORTOS[o.id]) || String(i + 1))} ${h}/${o.pasos.length}</span>`;
     }).join("");
     $("#btn-cuaderno").classList.toggle("nuevo", G.args.length + G.pistas.length > G._vistos);
   }
@@ -183,6 +183,84 @@
     $$(".objeto").forEach((b) => (b.onclick = () => mirarObjeto(b.dataset.o)));
     $("#btn-volver").onclick = mostrarMapa;
     pintarCabecera();
+    lanzarGuia();
+  }
+
+  // ------------------------------------------------------------ orientación: guía, "¿Qué hago?" y explicaciones
+  // Nada de esto se guarda: la guía sale una vez por visita a la página.
+  const SIN_GUIA = /[?&]singuia\b/.test(location.search);
+  let guiaVista = SIN_GUIA, explicado = {};
+  function explicar(clave, despues) {
+    if (SIN_GUIA || explicado[clave] || typeof EXPLICACIONES === "undefined") { despues && despues(); return; }
+    explicado[clave] = true;
+    const [t, h] = EXPLICACIONES[clave];
+    dialogoInfo(t, h, despues);
+  }
+  function dialogoInfo(titulo, html, despues) {
+    $("#ayuda-titulo").textContent = titulo; $("#ayuda-texto").innerHTML = html;
+    $("#ayuda-completa").classList.remove("oculto");
+    $("#ayuda-cerrar").onclick = () => { $("#ayuda-completa").classList.add("oculto"); despues && despues(); };
+  }
+  function lanzarGuia() {
+    if (guiaVista || typeof GUIA_PASOS === "undefined") return;
+    const libre = () => $("#dialogo").classList.contains("oculto") && $("#opciones").classList.contains("oculto") && $("#capa .persona");
+    if (!libre()) { setTimeout(lanzarGuia, 500); return; }
+    guiaVista = true;
+    const pasos = GUIA_PASOS.filter(([sel]) => $(sel));
+    const g = $("#guia"), foco = g.querySelector(".guia-foco"), bur = g.querySelector(".guia-bocadillo");
+    let k = 0;
+    const pinta = () => {
+      if (k >= pasos.length || !$(pasos[k][0])) { g.classList.add("oculto"); return; }
+      const [sel, tit, txt] = pasos[k];
+      const m = $("#marco").getBoundingClientRect(), r = $(sel).getBoundingClientRect();
+      const x = r.left - m.left, y = r.top - m.top, pad = 6;
+      Object.assign(foco.style, { left: x - pad + "px", top: y - pad + "px", width: r.width + 2 * pad + "px", height: r.height + 2 * pad + "px" });
+      g.querySelector(".guia-tit").textContent = tit; g.querySelector(".guia-txt").textContent = txt;
+      g.querySelector(".guia-num").textContent = `${k + 1} de ${pasos.length}`;
+      g.querySelector(".guia-sig").textContent = k === pasos.length - 1 ? "¡A jugar!" : "Siguiente";
+      // el bocadillo va donde haya sitio: debajo si el elemento está arriba, encima si está abajo
+      const ancho = Math.min(m.width * 0.42, 340);
+      let bx = Math.min(Math.max(8, x + r.width / 2 - ancho / 2), m.width - ancho - 8);
+      bur.style.width = ancho + "px"; bur.style.left = bx + "px";
+      if (y + r.height / 2 < m.height / 2) { bur.style.top = y + r.height + pad + 10 + "px"; bur.style.bottom = ""; }
+      else { bur.style.bottom = m.height - y + pad + 10 + "px"; bur.style.top = ""; }
+      g.classList.remove("oculto");
+      // si no cabe arriba ni abajo, se pone al lado del elemento
+      const h = bur.offsetHeight, top = bur.offsetTop;
+      if (top < 4 || top + h > m.height - 4) {
+        bur.style.bottom = ""; bur.style.top = Math.max(4, Math.min(y, m.height - h - 4)) + "px";
+        bur.style.left = (x + r.width + pad + 10 + ancho < m.width ? x + r.width + pad + 10 : Math.max(8, x - pad - 10 - ancho)) + "px";
+      }
+    };
+    g.querySelector(".guia-sig").onclick = () => { k++; pinta(); };
+    g.querySelector(".guia-saltar").onclick = () => g.classList.add("oculto");
+    pinta();
+  }
+  function pasoPendiente(desde) {
+    const obs = ACT().objetivos, lista = [];
+    obs.forEach((o) => { const i = o.pasos.findIndex((p) => !p.hecho(A) && !(p.fallo && p.fallo(A))); if (i >= 0) lista.push([o, i]); });
+    return lista;
+  }
+  function abrirAyuda() {
+    const pend = pasoPendiente();
+    if (!pend.length) {
+      dialogoInfo("¿Qué hago ahora?", "Ya no te queda nada pendiente en este acto. Puedes seguir hablando con la gente o dejar pasar franjas hasta la reunión final.");
+      return;
+    }
+    let j = 0, nivel = 0;
+    const pinta = () => {
+      const [o, i] = pend[j], p = o.pasos[i];
+      const par = (typeof AYUDAS !== "undefined" && AYUDAS[`${ACT().numero}.${o.id}.${i}`]) || [p.texto, "Revisa la pestaña Objetivos del cuaderno y habla con quien pueda saber algo."];
+      const v = (x) => (typeof x === "function" ? x(A) : x);
+      const html = `<p class="ay-obj"><b>${esc(o.titulo)}</b> · ${esc(p.texto)}</p><p>💡 ${v(par[0])}</p>`
+        + (nivel ? `<p class="ay-concreta">👉 ${v(par[1])}</p>` : "")
+        + `<div class="ay-botones">${nivel ? "" : `<button class="btn-sec" id="ay-mas">Dame una pista más concreta</button>`}`
+        + (pend.length > 1 ? `<button class="btn-sec" id="ay-otro">Otro objetivo (${j + 1} de ${pend.length})</button>` : "") + `</div>`;
+      dialogoInfo("¿Qué hago ahora?", html);
+      const mas = $("#ay-mas"); if (mas) mas.onclick = () => { nivel = 1; pinta(); };
+      const otro = $("#ay-otro"); if (otro) otro.onclick = () => { j = (j + 1) % pend.length; nivel = 0; pinta(); };
+    };
+    pinta();
   }
   function mirarObjeto(id) {
     const o = ACT().objetos.find((x) => x.id === id);
@@ -251,6 +329,7 @@
 
   // ------------------------------------------------------------ duelos
   function duelo(id, fin) {
+    if (!SIN_GUIA && !explicado.duelo) return explicar("duelo", () => duelo(id, fin));
     const D = ACT().duelos[id];
     const objeciones = val(D.objeciones, A);
     const propias = objeciones.map((o) => o.correcta).filter((x) => A.tiene(x));
@@ -390,7 +469,7 @@
     c.classList.remove("oculto");
     $("#c-cerrar").onclick = () => { c.classList.add("oculto"); pintarCabecera(); };
     $$(".c-tab").forEach((b) => (b.onclick = () => abrirCuaderno(b.dataset.t)));
-    if (pest === "pistas") prepararTablero();
+    if (pest === "pistas") { prepararTablero(); if (G.pistas.length) explicar("tablero"); }
   }
   function prepararTablero() {
     let sel = [];
@@ -517,6 +596,7 @@
     $("#in-nombre").addEventListener("keydown", (e) => { if (e.key === "Enter") empezar(0); });
     $("#dialogo").onclick = siguiente;
     $("#btn-cuaderno").onclick = () => abrirCuaderno();
+    $("#btn-ayuda").onclick = abrirAyuda;
     // Pantalla completa (Android y ordenadores; el iPhone no la permite en páginas web)
     // Si el navegador lo permite (Android, ordenadores), entra y sale de pantalla completa.
     // Si no (iPhone), explica cómo añadir el juego a la pantalla de inicio, que lo abre sin barras.
@@ -525,8 +605,7 @@
     const salir = document.exitFullscreen || document.webkitExitFullscreen;
     const enCompleta = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
     const comoApp = () => (window.matchMedia && (matchMedia("(display-mode: fullscreen)").matches || matchMedia("(display-mode: standalone)").matches)) || navigator.standalone === true;
-    const ayuda = (txt) => { $("#ayuda-texto").innerHTML = txt; $("#ayuda-completa").classList.remove("oculto"); };
-    $("#ayuda-cerrar").onclick = () => $("#ayuda-completa").classList.add("oculto");
+    const ayuda = (txt) => dialogoInfo("Jugar a pantalla completa", txt);
     const alternar = () => {
       if (enCompleta()) { try { salir.call(document); } catch (e) { /* nada */ } return; }
       if (pedir) {

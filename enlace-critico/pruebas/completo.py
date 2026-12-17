@@ -11,7 +11,7 @@ async def main():
         b = await p.chromium.launch(args=["--disable-3d-apis"], **({"executable_path": CHROME} if CHROME else {}))
         pg = await b.new_page(viewport={"width":1600,"height":900})
         pg.on("pageerror", lambda e: errores.append(str(e)))
-        await pg.goto((RAIZ / "index.html").as_uri())
+        await pg.goto((RAIZ / "index.html").as_uri() + "?singuia")
         async def shot(n): await pg.screenshot(path=str(CAPT / f"{MODO}_{n}.png"))
         async def esperar():
             for _ in range(80):

@@ -9,7 +9,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(args=["--disable-3d-apis"], **({"executable_path": CHROME} if CHROME else {}))
         pg = await b.new_page(viewport={"width":1600,"height":900}); pg.on("pageerror", lambda e: err.append(str(e)))
-        await pg.goto((RAIZ / "index.html").as_uri()); await pg.fill("#in-nombre","Vago")
+        await pg.goto((RAIZ / "index.html").as_uri() + "?singuia"); await pg.fill("#in-nombre","Vago")
         await pg.locator("#lista-actos button").first.click()
         for paso in range(1500):
             await pg.wait_for_timeout(60)

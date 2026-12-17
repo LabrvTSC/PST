@@ -13,7 +13,7 @@
 <link rel="icon" href="icono-192.png">
 <title>Enlace crítico</title>
 <meta name="claude:search" content="Aventura narrativa educativa sobre dirección de proyectos de telecomunicación. El jugador hereda un proyecto de radioenlaces, organiza su agenda semanal, conversa con personajes, reúne argumentos y pistas en un cuaderno, gana duelos de negociación y deduce qué le pasó a su antecesor. Novela visual con escenarios sencillos, retratos y diálogos, al estilo de las aventuras gráficas clásicas.">
-<link rel="stylesheet" href="estilos.css?v=0.7.3">
+<link rel="stylesheet" href="estilos.css?v=0.7.4">
 </head>
 <body>
 <div id="girar" role="dialog" aria-live="polite">
@@ -33,23 +33,27 @@
         <input id="in-nombre" maxlength="20" placeholder="Álex" autocomplete="off"></label>
       <div id="lista-actos" class="lista-actos"></div>
       <button id="btn-completa" class="btn-sec btn-completa">⛶ Pantalla completa</button>
-      <div class="portada-pie">Prototipo · Arte provisional · Versión 0.7 · No guarda ni envía ningún dato</div>
+      <div class="portada-pie">Prototipo · Arte provisional · Versión 0.7.4 · No guarda ni envía ningún dato</div>
     </div>
   </section>
 
   <div id="ayuda-completa" class="oculto" role="dialog" aria-modal="true">
     <div class="ayuda-caja">
-      <h2>Jugar a pantalla completa</h2>
+      <h2 id="ayuda-titulo">Jugar a pantalla completa</h2>
       <p id="ayuda-texto"></p>
       <button id="ayuda-cerrar" class="btn-principal">Entendido</button>
     </div>
   </div>
+
+  <div id="guia" class="oculto"><div class="guia-foco"></div><div class="guia-bocadillo"><b class="guia-tit"></b><p class="guia-txt"></p>
+    <div class="guia-pie"><span class="guia-num"></span><button class="btn-sec guia-saltar">Saltar guía</button><button class="btn-principal guia-sig">Siguiente</button></div></div></div>
 
   <section id="juego" class="oculto">
     <header id="cabecera">
       <div class="cab-izq"><span id="lugar-titulo"></span><span id="cab-tiempo"></span></div>
       <div id="agenda" title="Tu agenda: tres franjas por semana"></div>
       <div id="cab-objetivos" title="Progreso de las tres pruebas"></div>
+      <button id="btn-ayuda" class="btn-ayuda" title="¿Qué hago ahora?">💡 <span>¿Qué hago?</span></button>
       <button id="btn-completa2" class="btn-completa-mini btn-completa" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
       <button id="btn-cuaderno" class="btn-cuaderno">📓 Cuaderno</button>
     </header>
@@ -75,14 +79,15 @@
 
   <section id="final" class="oculto"></section>
 </div>
-<script src="comun.js?v=0.7.3"></script>
-<script src="acto1.js?v=0.7.3"></script>
-<script src="acto2.js?v=0.7.3"></script>
-<script src="acto3.js?v=0.7.3"></script>
-<script src="acto4.js?v=0.7.3"></script>
-<script src="escenarios.js?v=0.7.3"></script>
-<script src="lib/three.min.js?v=0.7.3"></script>
-<script src="escenas3d.js?v=0.7.3"></script>
-<script src="motor.js?v=0.7.3"></script>
+<script src="comun.js?v=0.7.4"></script>
+<script src="acto1.js?v=0.7.4"></script>
+<script src="acto2.js?v=0.7.4"></script>
+<script src="acto3.js?v=0.7.4"></script>
+<script src="acto4.js?v=0.7.4"></script>
+<script src="ayuda.js?v=0.7.4"></script>
+<script src="escenarios.js?v=0.7.4"></script>
+<script src="lib/three.min.js?v=0.7.4"></script>
+<script src="escenas3d.js?v=0.7.4"></script>
+<script src="motor.js?v=0.7.4"></script>
 </body>
 </html>

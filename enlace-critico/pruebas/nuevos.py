@@ -11,7 +11,7 @@ async def main():
         b = await p.chromium.launch(args=["--disable-3d-apis"], **({"executable_path": CHROME} if CHROME else {}))
         pg = await b.new_page(viewport={"width":1600,"height":900})
         pg.on("pageerror", lambda e: errores.append(str(e)))
-        await pg.goto((RAIZ / "index.html").as_uri())
+        await pg.goto((RAIZ / "index.html").as_uri() + "?singuia")
         async def shot(n): await pg.screenshot(path=str(CAPT / f"{MODO}_{n}.png"))
         async def esperar():
             for _ in range(80):
@@ -74,7 +74,7 @@ async def main():
         await ir("bar"); await charla("bruno", [("Hablar con el hombre", "Gracias, pero no")])
         e = await estado(); print("A2", {k: e["flags"].get(k) for k in ["permiso_paso", "cena_bruno", "cronograma_visto"]})
         # ---- ACTO 3 desde la portada
-        await pg.goto((RAIZ / "index.html").as_uri()); await pg.fill("#in-nombre", "Irene")
+        await pg.goto((RAIZ / "index.html").as_uri() + "?singuia"); await pg.fill("#in-nombre", "Irene")
         await pg.locator("#lista-actos button", has_text="Acto 3").click(); await pasar(); await esperar()
         await obj("seguridad")
         await charla("lucia", ["protocolo de pruebas"])
@@ -82,7 +82,7 @@ async def main():
         e = await estado(); print("A3", {k: e["flags"].get(k) for k in ["medicion_publica"]}, "pruebas" in (await pg.evaluate("window.__estado().args")))
         await shot("a3_nuevo")
         # ---- ACTO 4: Rosario y el parte
-        await pg.goto((RAIZ / "index.html").as_uri()); await pg.fill("#in-nombre", "Irene")
+        await pg.goto((RAIZ / "index.html").as_uri() + "?singuia"); await pg.fill("#in-nombre", "Irene")
         await pg.evaluate("1")
         await pg.locator("#lista-actos button", has_text="Acto 4").click(); await pasar(); await esperar()
         await charla("lucia", ["Cómo está la red"])

@@ -2,6 +2,16 @@
 
 
 
+
+## 0.7.4 · Orientación del jugador
+
+- Guía inicial: la primera vez que llegas a un lugar, siete avisos cortos señalan los documentos, las personas, la agenda, los objetivos, el botón de ayuda, el cuaderno y el mapa. Se puede saltar.
+- Botón 💡 "¿Qué hago?" en la barra superior: dice qué paso falta y da una pista suave; si la pides, otra más concreta. Permite pasar de un objetivo a otro.
+- Explicación la primera vez que se abre el tablero de pistas y antes del primer duelo.
+- Barra superior legible: "Acta 0/2 · Lucía 0/3 · Valdehondo 0/4" en lugar de números sueltos; los objetivos cumplidos se ven en verde.
+- Nada de esto se guarda: la guía vuelve a salir si se recarga la página.
+- Las pruebas automáticas abren el juego con "?singuia" para saltarse la guía.
+
 ## 0.7.3 · Pantalla completa
 
 - Botón ⛶ en la barra superior del juego (y en la portada y en el aviso de girar el móvil) para entrar y salir de pantalla completa. En Android intenta además fijar la orientación horizontal.
