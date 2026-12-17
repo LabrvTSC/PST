@@ -46,6 +46,21 @@
   const mesDe = (sem) => MESES[new Date(2027, 1, 1 + 7 * (sem - 1)).getMonth()];
   const semanaHistoria = () => (ACT() ? ACT().semanaInicio + Math.min(G.semana, ACT().semanas) - 1 : G.semana);
 
+  // ------------------------------------------------------------ escenarios
+  // Prioridad: imagen de arte/ (ARTE) > escena 3D en tiempo real (ESCENAS3D) > SVG.
+  let escena3d = null;
+  const hayWebGL = (() => { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; } })();
+  function ponerEscena(id) {
+    if (escena3d) { try { escena3d.parar(); } catch (e) { /* nada */ } escena3d = null; }
+    const cont = $("#escena");
+    const conImagen = (ARTE.escenarios || []).includes(id);
+    if (!conImagen && hayWebGL && typeof ESCENAS3D !== "undefined" && ESCENAS3D[id]) {
+      cont.innerHTML = "";
+      try { escena3d = ESCENAS3D[id](cont); return; } catch (e) { escena3d = null; }
+    }
+    cont.innerHTML = ESCENARIOS[id] || "";
+  }
+
   // ------------------------------------------------------------ avisos
   function aviso(texto, tipo) {
     const d = document.createElement("div");
@@ -125,7 +140,7 @@
   // ------------------------------------------------------------ mapa
   function mostrarMapa() {
     limpiar();
-    $("#escena").innerHTML = ESCENARIOS.mapa;
+    ponerEscena("mapa");
     $("#lugar-titulo").textContent = "¿Adónde vas?";
     const cards = Object.entries(ACT().lugares).map(([id, L]) => {
       const abierto = L.franjas.includes(G.franja) && (!L.cond || L.cond(A));
@@ -148,7 +163,7 @@
   function mostrarLugar(id) {
     limpiar(); lugarActual = id;
     const L = ACT().lugares[id];
-    $("#escena").innerHTML = ESCENARIOS[L.escenario] || "";
+    ponerEscena(L.escenario);
     $("#lugar-titulo").textContent = L.nombre;
     const visibles = L.personajes.filter((p) => !L.presente || L.presente(p, A));
     const n = visibles.length;
@@ -400,7 +415,7 @@
     ACT().alTerminar && ACT().alTerminar(A);
     transicion(F.titulo, () => {
       limpiar();
-      $("#escena").innerHTML = ESCENARIOS[F.escenario] || "";
+      ponerEscena(F.escenario);
       $("#lugar-titulo").textContent = F.lugar;
       decir(F.lineas, () => {
         if (F.duelo) return duelo(F.duelo, () => cierreActo());
@@ -479,7 +494,7 @@
   function empezarActo(k) {
     G.acto = k; G.semana = 1; G.franja = 0;
     const ac = ACT();
-    $("#escena").innerHTML = ESCENARIOS[(ac.lugares[ac.lugarInicial] || {}).escenario] || ESCENARIOS.mapa;
+    ponerEscena((ac.lugares[ac.lugarInicial] || {}).escenario || "mapa");
     $("#lugar-titulo").textContent = (ac.lugares[ac.lugarInicial] || {}).nombre || "";
     pintarCabecera();
     anotar("inicio_acto", ac.numero);

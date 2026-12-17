@@ -265,3 +265,6 @@ h1 { font-size: 4.2em; margin: .1em 0 0; letter-spacing: -.02em; }
 .cara.render.grande { width: 12em; }
 .cara.render.mini { width: 2.2em; aspect-ratio: 1; }
 .cara.render.mini img { object-fit: cover; object-position: top; border-radius: 50%; }
+
+/* escenas 3D */
+#escena canvas.lienzo3d { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; animation: escena-entra .9s ease both; }
