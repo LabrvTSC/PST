@@ -173,7 +173,9 @@
       return `<button class="persona ${disp ? "" : "sin-temas"}" data-p="${p}" style="left:${x}%">${cara(p, "grande")}
         <span class="p-nombre">${esc(txt(PERSONAJES[p].nombre))}</span>${disp ? `<span class="p-temas">${disp} tema${disp > 1 ? "s" : ""}</span>` : ""}</button>`;
     }).join("");
-    const objs = objetosAqui().map((o) => `<button class="objeto ${G.flags["visto_" + o.id] ? "visto" : ""}" data-o="${o.id}" style="left:${o.x}%;top:${o.y}%"><span>${o.icono}</span>${esc(o.etiqueta)}</button>`).join("");
+    // Documentos en una columna ordenada: nunca se solapan, en ninguna pantalla.
+    const listaObjs = objetosAqui().map((o) => `<button class="objeto ${G.flags["visto_" + o.id] ? "visto" : ""}" data-o="${o.id}"><span>${o.icono}</span>${esc(o.etiqueta)}</button>`).join("");
+    const objs = listaObjs ? `<div class="objetos" aria-label="Documentos">${listaObjs}</div>` : "";
     $("#capa").innerHTML = `${objs}${pers}
       <div class="lugar-pie">${objs ? `<span class="nota">Mirar documentos no gasta tiempo.</span>` : ""}
       <button id="btn-volver" class="btn-sec">← Volver al mapa</button></div>`;

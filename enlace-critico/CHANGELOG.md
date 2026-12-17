@@ -1,5 +1,15 @@
 # Cambios
 
+
+## 0.7.2 · Interfaz adaptada a móvil
+
+- Los documentos de cada lugar se colocan en una columna ordenada a la izquierda: ya no se pisan entre sí ni con los personajes.
+- En pantallas pequeñas (móvil en horizontal) el mapa pasa a una fila de tarjetas que se desliza con el dedo.
+- Cuaderno más grande, con pestañas que saltan de línea y tablero de pistas y fichas de personas que se reparten según el ancho.
+- Opciones de diálogo, duelos y pantalla final aprovechan más la pantalla y se pueden desplazar.
+- Botones con al menos 40 px de alto en pantallas táctiles.
+- Probado en 740×340 y 640×300.
+
 ## 0.7.1 · 17 de diciembre
 
 - Móvil: en vertical aparece el aviso "Gira el móvil"; en horizontal el juego se ve completo. Botón "Pantalla completa" en la portada (Android y ordenadores). La portada se puede desplazar si no cabe.

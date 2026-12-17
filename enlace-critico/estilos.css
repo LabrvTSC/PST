@@ -278,3 +278,29 @@ h1 { font-size: 4.2em; margin: .1em 0 0; letter-spacing: -.02em; }
 @media (orientation: portrait) and (max-width: 900px) { #girar { display: flex; } }
 #btn-completa { margin-top: .8em; }
 @media (max-height: 500px) { .portada-caja { max-width: 80%; } .portada-sub { font-size: 1em; } .portada-pie { margin-top: 1em; } }
+
+/* ---------------------------------------------------------------- adaptación a pantallas pequeñas (0.7.2) */
+.objetos { position: absolute; left: 2%; top: 4%; z-index: 3; display: flex; flex-direction: column; align-items: flex-start; gap: .5em; max-height: 72%; max-width: 40%; overflow-y: auto; padding: .2em; }
+.objetos .objeto { position: static; transform: none; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.mapa { overflow-y: auto; }
+@media (max-height: 520px), (max-width: 760px) {
+  .mapa { inset: 4% 3% 17% 3%; display: flex; gap: .8em; overflow-x: auto; overflow-y: hidden; align-items: flex-start; scroll-snap-type: x mandatory; padding-bottom: .4em; }
+  .lugar { flex: 0 0 13em; scroll-snap-align: start; }
+  .lugar .l-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .mapa-pie { bottom: 3%; }
+  .c-caja { width: 94%; height: 94%; padding: .8em 1em; }
+  .c-tabs { flex-wrap: wrap; margin: .5em 0; }
+  .tablero { grid-template-columns: repeat(auto-fill, minmax(11em, 1fr)); }
+  .personas { grid-template-columns: repeat(auto-fill, minmax(15em, 1fr)); }
+  #opciones { left: 4%; right: 4%; bottom: 4%; max-height: 80%; overflow-y: auto; }
+  #duelo { inset: 2% 3%; padding: .8em 1em; }
+  .final-caja { width: 94%; padding: 1em 1.2em; }
+  .cara.grande { width: 7.5em; }
+  .persona { bottom: 14%; }
+  #dialogo { left: 2%; right: 2%; bottom: 3%; padding: .7em 1em; }
+}
+/* dedos: objetivos táctiles de al menos 40 px */
+@media (pointer: coarse) {
+  .objeto, .opcion, .btn-sec, .btn-principal, .c-tab, .lugar, .btn-cuaderno, #btn-volver, #btn-esperar { min-height: 40px; }
+  .pista { min-height: 44px; }
+}
