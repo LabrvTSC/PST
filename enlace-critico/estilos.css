@@ -304,3 +304,13 @@ h1 { font-size: 4.2em; margin: .1em 0 0; letter-spacing: -.02em; }
   .objeto, .opcion, .btn-sec, .btn-principal, .c-tab, .lugar, .btn-cuaderno, #btn-volver, #btn-esperar { min-height: 40px; }
   .pista { min-height: 44px; }
 }
+
+/* ---------------------------------------------------------------- pantalla completa (0.7.3) */
+.btn-completa-mini { background: rgba(244,239,230,.15); color: #f4efe6; border-radius: .5em; padding: .45em .7em; font-size: 1.05em; line-height: 1; margin-right: .5em; }
+.btn-completa-mini.activa { background: rgba(244,239,230,.3); }
+.btn-girar { margin-top: 1em; background: #f4efe6; color: #18324a; border: 0; border-radius: .6em; padding: .7em 1.2em; font: inherit; font-weight: 600; }
+#ayuda-completa { position: absolute; inset: 0; z-index: 60; background: rgba(10,18,28,.75); display: grid; place-items: center; }
+#ayuda-completa.oculto { display: none; }
+#ayuda-completa .ayuda-caja { background: #f8f4ec; color: var(--tinta); border-radius: 1em; padding: 1.4em 1.8em; width: min(34em, 90%); max-height: 90%; overflow: auto; line-height: 1.5; }
+#ayuda-completa h2 { margin: 0 0 .5em; font-size: 1.3em; }
+#ayuda-completa button { margin-top: 1em; }

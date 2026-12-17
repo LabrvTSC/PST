@@ -1,6 +1,13 @@
 # Cambios
 
 
+
+## 0.7.3 · Pantalla completa
+
+- Botón ⛶ en la barra superior del juego (y en la portada y en el aviso de girar el móvil) para entrar y salir de pantalla completa. En Android intenta además fijar la orientación horizontal.
+- En el iPhone, donde Safari no permite pantalla completa en páginas web, el botón explica cómo añadir el juego a la pantalla de inicio.
+- El juego se puede instalar como aplicación web (manifest, iconos y etiquetas para iPhone): abierto desde el icono se ve sin barras del navegador. No usa service worker ni guarda datos.
+
 ## 0.7.2 · Interfaz adaptada a móvil
 
 - Los documentos de cada lugar se colocan en una columna ordenada a la izquierda: ya no se pisan entre sí ni con los personajes.

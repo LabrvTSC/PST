@@ -518,11 +518,34 @@
     $("#dialogo").onclick = siguiente;
     $("#btn-cuaderno").onclick = () => abrirCuaderno();
     // Pantalla completa (Android y ordenadores; el iPhone no la permite en páginas web)
-    const raiz = document.documentElement, bc = $("#btn-completa");
-    if (bc && raiz.requestFullscreen) {
-      bc.hidden = false;
-      bc.onclick = () => raiz.requestFullscreen().then(() => { try { screen.orientation.lock("landscape").catch(() => {}); } catch (e) { /* nada */ } }).catch(() => {});
-    }
+    // Si el navegador lo permite (Android, ordenadores), entra y sale de pantalla completa.
+    // Si no (iPhone), explica cómo añadir el juego a la pantalla de inicio, que lo abre sin barras.
+    const raiz = document.documentElement;
+    const pedir = raiz.requestFullscreen || raiz.webkitRequestFullscreen;
+    const salir = document.exitFullscreen || document.webkitExitFullscreen;
+    const enCompleta = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+    const comoApp = () => (window.matchMedia && (matchMedia("(display-mode: fullscreen)").matches || matchMedia("(display-mode: standalone)").matches)) || navigator.standalone === true;
+    const ayuda = (txt) => { $("#ayuda-texto").innerHTML = txt; $("#ayuda-completa").classList.remove("oculto"); };
+    $("#ayuda-cerrar").onclick = () => $("#ayuda-completa").classList.add("oculto");
+    const alternar = () => {
+      if (enCompleta()) { try { salir.call(document); } catch (e) { /* nada */ } return; }
+      if (pedir) {
+        try {
+          const r = pedir.call(raiz, { navigationUI: "hide" });
+          const bloquear = () => { try { screen.orientation.lock("landscape").catch(() => {}); } catch (e) { /* nada */ } };
+          if (r && r.then) r.then(bloquear).catch(() => ayuda(TXT_OTRO)); else bloquear();
+        } catch (e) { ayuda(TXT_OTRO); }
+        return;
+      }
+      ayuda(/iPhone|iPod/.test(navigator.userAgent) ? TXT_IPHONE : TXT_OTRO);
+    };
+    const TXT_IPHONE = 'El iPhone no deja poner una página web a pantalla completa, pero hay un truco que funciona muy bien:<br><br>1. Pulsa el botón <b>Compartir</b> de Safari (el cuadrado con la flecha hacia arriba).<br>2. Elige <b>"Añadir a pantalla de inicio"</b>.<br>3. Abre el juego desde el icono nuevo: se verá sin barras del navegador.<br><br>El juego sigue sin guardar ni enviar ningún dato.';
+    const TXT_OTRO = 'Este navegador no deja activar la pantalla completa desde la página. Prueba con <b>Chrome</b>, o abre el menú del navegador (⋮) y elige <b>"Añadir a pantalla de inicio"</b> o <b>"Instalar aplicación"</b>: al abrirlo desde el icono se verá sin barras.';
+    $$(".btn-completa").forEach((b) => { b.onclick = (e) => { e.stopPropagation(); alternar(); }; });
+    const marcar = () => { const c = enCompleta(); $$(".btn-completa").forEach((b) => b.classList.toggle("activa", c)); $$(".btn-completa:not(.btn-completa-mini)").forEach((b) => (b.textContent = c ? "⛶ Salir de pantalla completa" : "⛶ Pantalla completa")); };
+    document.addEventListener("fullscreenchange", marcar); document.addEventListener("webkitfullscreenchange", marcar);
+    // Abierto ya desde el icono de inicio: no hace falta el botón.
+    if (comoApp()) $$(".btn-completa").forEach((b) => (b.hidden = true));
     document.addEventListener("keydown", (e) => {
       if ((e.key === " " || e.key === "Enter") && !$("#dialogo").classList.contains("oculto") && document.activeElement.id !== "in-nombre") { e.preventDefault(); siguiente(); }
     });
