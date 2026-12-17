@@ -10,4 +10,6 @@
 
 Requisitos: Python 3.10+, Node.js, `pip install -r herramientas/requirements.txt playwright` y `python3 -m playwright install chromium`. Para usar un Chrome ya instalado: `CHROME=/ruta/a/chrome python3 pruebas/completo.py`.
 
+Las pruebas de partida lanzan Chrome con `--disable-3d-apis` (sin escenas 3D) para ir rápidas; el 3D se revisa aparte.
+
 Las capturas se guardan en `pruebas/capturas/` (ignorada por git).

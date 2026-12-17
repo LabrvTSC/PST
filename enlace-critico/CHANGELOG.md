@@ -1,5 +1,15 @@
 # Cambios
 
+## 0.7.0 · 17 de diciembre
+
+Escenarios en 3D en tiempo real.
+
+- Los diez escenarios (oficina, sala técnica, bar, almacén, Diputación, centro de control, Valdehondo, obra en Pico Rayo, incendio y mapa) son ahora escenas 3D low poly hechas con Three.js r159 (licencia MIT, incluida en `lib/`). Funcionan sin conexión.
+- Animación suave e independiente de los fotogramas por segundo: nubes lentas, pinos mecidos, polvo en la luz, pantallas y alarmas, bandera al viento, llamas, humo y brasas en el incendio, pulsos de datos por los vanos en el mapa. Cámara casi fija con un leve movimiento.
+- Si un ordenador no admite WebGL o falla una escena, el juego vuelve al dibujo SVG y lo avisa.
+- Los archivos llevan el número de versión en `index.html`, para que el navegador no use copias antiguas tras una actualización.
+- Las pruebas de partida se ejecutan sin 3D (`--disable-3d-apis`) para ir rápidas.
+
 ## 0.6.0 · 17 de diciembre
 
 Animación y aspecto visual.

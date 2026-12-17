@@ -56,7 +56,7 @@
     const conImagen = (ARTE.escenarios || []).includes(id);
     if (!conImagen && hayWebGL && typeof ESCENAS3D !== "undefined" && ESCENAS3D[id]) {
       cont.innerHTML = "";
-      try { escena3d = ESCENAS3D[id](cont); return; } catch (e) { escena3d = null; }
+      try { escena3d = ESCENAS3D[id](cont); return; } catch (e) { escena3d = null; console.warn("Escena 3D no disponible:", id, e); if (!G || !G.flags._aviso3d) { if (G) G.flags._aviso3d = true; setTimeout(() => aviso("No se ha podido cargar el escenario 3D: se muestra el dibujo.", "info"), 300); } }
     }
     cont.innerHTML = ESCENARIOS[id] || "";
   }

@@ -8,7 +8,7 @@ MODO = sys.argv[1] if len(sys.argv) > 1 else "completo"
 errores = []
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(**({"executable_path": CHROME} if CHROME else {}))
+        b = await p.chromium.launch(args=["--disable-3d-apis"], **({"executable_path": CHROME} if CHROME else {}))
         pg = await b.new_page(viewport={"width":1600,"height":900})
         pg.on("pageerror", lambda e: errores.append(str(e)))
         await pg.goto((RAIZ / "index.html").as_uri())

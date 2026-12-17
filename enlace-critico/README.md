@@ -4,7 +4,7 @@ Aventura gráfica educativa sobre la ejecución de proyectos de telecomunicació
 
 Está pensado para la asignatura **Proyectos de Sistemas de Telecomunicación** (4.º curso del Grado en Ingeniería de Tecnologías de Telecomunicación, Universidad de Sevilla).
 
-**Versión:** 0.6.0 (prototipo jugable de los cuatro actos)
+**Versión:** 0.7.0 (prototipo jugable de los cuatro actos)
 
 ## Jugar
 
@@ -55,7 +55,9 @@ index.html          Página del juego
 estilos.css         Estilos
 comun.js            Personajes, registros comunes y DATOS técnicos
 acto1.js … acto4.js Guion de cada acto (lugares, objetos, temas, duelos, finales)
-escenarios.js       Escenarios en SVG (provisionales)
+escenarios.js       Escenarios en SVG (respaldo) y personajes ilustrados
+escenas3d.js        Escenarios 3D en tiempo real (Three.js)
+lib/                Three.js (MIT)
 motor.js            Motor: agenda, diálogos, duelos, cuaderno, minijuego, cierres
 docs/               Documentación (datos técnicos y diseño)
 herramientas/       calculos.py: cálculos de radioenlaces que generan docs/datos-tecnicos.md
@@ -80,7 +82,7 @@ Más detalles en [`pruebas/README.md`](pruebas/README.md).
 
 ## Estado y limitaciones
 
-- Prototipo: escenarios y personajes son ilustraciones provisionales en SVG, pendientes de sustituir por renders 3D.
+- Prototipo: los escenarios son 3D low poly en tiempo real (Three.js) y los personajes, ilustraciones SVG provisionales.
 - Los actos 2 a 4 son más cortos que el 1.
 - La red, los lugares, las personas y las empresas son ficticios. Los costes y plazos son supuestos narrativos verosímiles.
 
@@ -93,6 +95,10 @@ Borrero, E. (2022). *El juego de rol en la gestión de proyectos* (Trabajo Fin d
 Irene Fondón García, Departamento de Teoría de la Señal y Comunicaciones, Escuela Técnica Superior de Ingeniería, Universidad de Sevilla. Desarrollado con ayuda de Claude (Anthropic).
 
 Para citarlo, usa los datos de `CITATION.cff` de esta carpeta.
+
+## Componentes de terceros
+
+- Three.js r159 (MIT), en `lib/three.min.js`; licencia en `lib/THREE-LICENSE.txt`.
 
 ## Licencia
 
