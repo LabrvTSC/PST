@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.7.1 · 17 de diciembre
+
+- Móvil: en vertical aparece el aviso "Gira el móvil"; en horizontal el juego se ve completo. Botón "Pantalla completa" en la portada (Android y ordenadores). La portada se puede desplazar si no cabe.
+
 ## 0.7.0 · 17 de diciembre
 
 Escenarios en 3D en tiempo real.

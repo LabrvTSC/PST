@@ -9,7 +9,7 @@ html, body { margin: 0; height: 100%; background: var(--fondo); color: var(--tin
 button { font: inherit; cursor: pointer; border: 0; color: inherit; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
-#marco { position: relative; width: min(100vw, 177.78vh); height: min(100vh, 56.25vw); margin: 0 auto; top: 50%; transform: translateY(-50%); overflow: hidden; background: #000; font-size: clamp(11px, 1.15vw, 20px); }
+#marco { position: relative; width: min(100vw, 177.78vh); height: min(100vh, 56.25vw); width: min(100vw, 177.78dvh); height: min(100dvh, 56.25vw); margin: 0 auto; top: 50%; transform: translateY(-50%); overflow: hidden; background: #000; font-size: clamp(11px, 1.15vw, 20px); }
 section { position: absolute; inset: 0; }
 
 .btn-principal { background: var(--acento); color: #fff; padding: .7em 1.4em; border-radius: .5em; font-weight: 600; box-shadow: 0 .2em .6em rgba(0,0,0,.25); }
@@ -17,7 +17,7 @@ section { position: absolute; inset: 0; }
 .btn-sec { background: rgba(255,255,255,.95); color: var(--tinta); padding: .55em 1em; border-radius: .5em; border: 1px solid #c9c2b5; }
 
 /* Portada */
-#portada { background: linear-gradient(160deg, #18324a, #0f1c2a 60%, #2a1a14); display: grid; place-items: center; color: #f4efe6; }
+#portada { background: linear-gradient(160deg, #18324a, #0f1c2a 60%, #2a1a14); display: grid; place-items: center; color: #f4efe6; overflow: auto; }
 .portada-caja { max-width: 60%; }
 .portada-sup { letter-spacing: .12em; text-transform: uppercase; font-size: .75em; opacity: .7; }
 h1 { font-size: 4.2em; margin: .1em 0 0; letter-spacing: -.02em; }
@@ -268,3 +268,13 @@ h1 { font-size: 4.2em; margin: .1em 0 0; letter-spacing: -.02em; }
 
 /* escenas 3D */
 #escena canvas.lienzo3d { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; animation: escena-entra .9s ease both; }
+
+/* móvil: aviso para girar el teléfono y pantalla completa */
+#girar { display: none; position: fixed; inset: 0; z-index: 100; background: linear-gradient(160deg, #18324a, #0f1c2a 60%, #2a1a14); color: #f4efe6; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2em; font: 18px/1.5 system-ui, sans-serif; gap: .8em; }
+#girar .icono { font-size: 64px; animation: girar-icono 2.4s ease-in-out infinite; }
+#girar h2 { margin: 0; font-size: 1.4em; }
+#girar p { margin: 0; opacity: .85; max-width: 22em; }
+@keyframes girar-icono { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+@media (orientation: portrait) and (max-width: 900px) { #girar { display: flex; } }
+#btn-completa { margin-top: .8em; }
+@media (max-height: 500px) { .portada-caja { max-width: 80%; } .portada-sub { font-size: 1em; } .portada-pie { margin-top: 1em; } }

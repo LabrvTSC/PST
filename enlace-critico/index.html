@@ -5,9 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enlace crítico</title>
 <meta name="claude:search" content="Aventura narrativa educativa sobre dirección de proyectos de telecomunicación. El jugador hereda un proyecto de radioenlaces, organiza su agenda semanal, conversa con personajes, reúne argumentos y pistas en un cuaderno, gana duelos de negociación y deduce qué le pasó a su antecesor. Novela visual con escenarios sencillos, retratos y diálogos, al estilo de las aventuras gráficas clásicas.">
-<link rel="stylesheet" href="estilos.css?v=0.7">
+<link rel="stylesheet" href="estilos.css?v=0.7.1">
 </head>
 <body>
+<div id="girar" role="dialog" aria-live="polite">
+  <div class="icono">📱</div>
+  <h2>Gira el móvil</h2>
+  <p>"Enlace crítico" se juega en horizontal. Pon el teléfono apaisado y, si puedes, activa la pantalla completa.</p>
+</div>
 <div id="marco">
   <section id="portada">
     <div class="portada-caja">
@@ -18,6 +23,7 @@
       <label class="portada-nombre">¿Cómo te llamas?
         <input id="in-nombre" maxlength="20" placeholder="Álex" autocomplete="off"></label>
       <div id="lista-actos" class="lista-actos"></div>
+      <button id="btn-completa" class="btn-sec" hidden>⛶ Pantalla completa</button>
       <div class="portada-pie">Prototipo · Arte provisional · Versión 0.7 · No guarda ni envía ningún dato</div>
     </div>
   </section>
@@ -51,14 +57,14 @@
 
   <section id="final" class="oculto"></section>
 </div>
-<script src="comun.js?v=0.7"></script>
-<script src="acto1.js?v=0.7"></script>
-<script src="acto2.js?v=0.7"></script>
-<script src="acto3.js?v=0.7"></script>
-<script src="acto4.js?v=0.7"></script>
-<script src="escenarios.js?v=0.7"></script>
-<script src="lib/three.min.js?v=0.7"></script>
-<script src="escenas3d.js?v=0.7"></script>
-<script src="motor.js?v=0.7"></script>
+<script src="comun.js?v=0.7.1"></script>
+<script src="acto1.js?v=0.7.1"></script>
+<script src="acto2.js?v=0.7.1"></script>
+<script src="acto3.js?v=0.7.1"></script>
+<script src="acto4.js?v=0.7.1"></script>
+<script src="escenarios.js?v=0.7.1"></script>
+<script src="lib/three.min.js?v=0.7.1"></script>
+<script src="escenas3d.js?v=0.7.1"></script>
+<script src="motor.js?v=0.7.1"></script>
 </body>
 </html>

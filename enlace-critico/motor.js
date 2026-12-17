@@ -515,6 +515,12 @@
     $("#in-nombre").addEventListener("keydown", (e) => { if (e.key === "Enter") empezar(0); });
     $("#dialogo").onclick = siguiente;
     $("#btn-cuaderno").onclick = () => abrirCuaderno();
+    // Pantalla completa (Android y ordenadores; el iPhone no la permite en páginas web)
+    const raiz = document.documentElement, bc = $("#btn-completa");
+    if (bc && raiz.requestFullscreen) {
+      bc.hidden = false;
+      bc.onclick = () => raiz.requestFullscreen().then(() => { try { screen.orientation.lock("landscape").catch(() => {}); } catch (e) { /* nada */ } }).catch(() => {});
+    }
     document.addEventListener("keydown", (e) => {
       if ((e.key === " " || e.key === "Enter") && !$("#dialogo").classList.contains("oculto") && document.activeElement.id !== "in-nombre") { e.preventDefault(); siguiente(); }
     });
